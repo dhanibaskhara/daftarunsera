@@ -4,6 +4,8 @@ document.addEventListener('click', (event) => {
   if (!link) return;
   const href = link.getAttribute('href');
   if (!href || href.startsWith('#')) return;
+  // Verified contact destinations are the only external links enabled in preview.
+  if (href === 'https://wa.me/6287788902251' || href === 'mailto:info@unsera.ac.id') return;
   event.preventDefault();
   window.alert('Draf QA — tautan eksternal belum aktif. Tujuan: ' + href);
 });
