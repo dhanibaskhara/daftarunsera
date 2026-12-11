@@ -1,286 +1,2757 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Daftar UNSERA | Program Kuliah dan Info PMB di Serang</title>
-  <meta name="description" content="Jelajahi program S1, S2, dan RPL di Universitas Serang Raya. Cek informasi biaya dan syarat, lalu sampaikan minat sebelum mendaftar melalui PMB resmi.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
-  <link rel="stylesheet" href="assets/css/reading.css">
-  <script src="assets/js/reading.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <title>DAFTAR UNSERA – Penerimaan Mahasiswa Baru Universitas Serang Raya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://unpkg.com/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#eff7ff',
+              100: '#dbeeff',
+              200: '#b8ddff',
+              300: '#85c4ff',
+              600: '#0077c8',
+              700: '#005fa3',
+              800: '#004c85',
+              900: '#003b6f',
+              950: '#00264a',
+            },
+            gold: {
+              50: '#fef9ec',
+              100: '#fdefc8',
+              200: '#fbdd8c',
+              400: '#f2b830',
+              500: '#d99b1e',
+              600: '#b87d14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(242, 184, 48, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(0, 149, 235, 0.34) 0%, transparent 48%),
+        linear-gradient(135deg, #00264a 0%, #004c85 52%, #0077c8 100%);
+    }
+    .countdown-mesh {
+      background:
+        radial-gradient(circle at 18% 82%, rgba(242, 184, 48, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(0, 149, 235, 0.28) 0%, transparent 46%),
+        linear-gradient(125deg, #002b54 0%, #0056a3 58%, #003b6f 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    /* Vanta Canvas Layer */
+    #vanta-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    /* Animation Move 1: Tactile Spring Button Press + Ripple */
+    .btn-press {
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0) scale(1);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+      will-change: transform;
+    }
+    .btn-press:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+    .btn-press:active,
+    .btn-press.is-pressed {
+      transform: translateY(1px) scale(0.95);
+    }
+    .btn-ripple-circle {
+      position: absolute;
+      border-radius: 9999px;
+      transform: scale(0);
+      background: rgba(255, 255, 255, 0.38);
+      animation: ripple-expand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple-expand {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+    /* Animation Move 2: Sliding Tab Indicator */
+    .tab-track {
+      position: relative;
+    }
+    #program-tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #005fa3 0%, #003b6f 100%);
+      box-shadow: 0 4px 12px rgba(0, 95, 163, 0.28);
+      transition: transform 0.32s cubic-bezier(0.34, 1.35, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.35, 0.64, 1);
+      z-index: 0;
+    }
+    .program-card {
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .program-card.card-enter {
+      animation: card-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes card-pop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    /* Silky-Smooth FAQ Accordion */
+    .faq-item {
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .faq-item[data-open="true"] {
+      background-color: #ffffff;
+      border-color: #b8ddff;
+      box-shadow: 0 12px 32px rgba(0, 59, 111, 0.08);
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .faq-chevron {
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-item[data-open="true"] .faq-icon-wrap {
+      background-color: #003b6f;
+      color: #f2b830;
+    }
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    /* Modern Gen-Z Premium Polish */
+    .bento-card {
+      box-shadow: 0 4px 24px rgba(0, 38, 74, 0.045);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 59, 111, 0.10);
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .step-connector {
+      background: linear-gradient(90deg, rgba(0,95,163,0.18) 0%, rgba(242,184,48,0.55) 50%, rgba(0,95,163,0.18) 100%);
+    }
+
+  </style>
 </head>
-<body>
-  <a class="skip" href="#main">Lewati ke konten</a>
-  <div class="review-notice">Draf QA · Tautan form dan portal dalam mode tinjau.</div>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#beranda" aria-label="Daftar UNSERA, beranda">
-        <img src="assets/images/logo-unsera.png" alt="Universitas Serang Raya" width="800" height="350">
-      </a>
-      <nav aria-label="Navigasi utama">
-        <a href="#program"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg>Program</a>
-        <a href="#biaya"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#fees"/></svg>Biaya &amp; syarat</a>
-        <a href="#kenali"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#campus"/></svg>Kampus</a>
-        <a href="#faq"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#help"/></svg>FAQ</a>
-      </nav>
-      <a class="btn nav-cta" data-placement="header" href="#minat"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Isi Form Minat</a>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-200 selection:text-navy-950">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-950 text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+          Serang, Banten
+        </span>
+        <a href="mailto:info@unsera.ac.id" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-gold-400"></i>
+          info@unsera.ac.id
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a href="tel:02548235007" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-gold-400"></i>
+          (0254) 8235007
+        </a>
+        <a href="https://wa.me/6287788902251" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-medium transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          0877-8890-2251
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/88 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_4px_24px_rgba(0,38,74,0.04)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 md:h-24 flex items-center justify-between gap-4">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center shrink-0 group" aria-label="DAFTAR UNSERA - Universitas Serang Raya">
+          <img src="assets/images/gemini-logo.png" alt="Logo Universitas Serang Raya (UNSERA)" class="h-12 sm:h-14 md:h-16 w-auto max-w-[280px] sm:max-w-[320px] object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-1.5 bg-slate-100/80 border border-slate-200/70 p-1.5 rounded-full text-sm font-semibold text-slate-600" aria-label="Navigasi Utama">
+          <a href="#home" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-navy-900 hover:shadow-xs transition-all">Home</a>
+          <a href="#program-studi" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-navy-900 hover:shadow-xs transition-all">Program Studi</a>
+          <a href="#pendaftaran" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-navy-900 hover:shadow-xs transition-all">Pendaftaran</a>
+          <a href="#beasiswa" id="nav-beasiswa-desktop" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-navy-900 hover:shadow-xs transition-all">Beasiswa</a>
+          <a href="#blog" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-navy-900 hover:shadow-xs transition-all">Blog</a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-md shadow-navy-900/15 cursor-pointer">
+            <i data-lucide="ticket" class="w-4 h-4 text-gold-400"></i>
+            Klaim Voucher
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="btn-press lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">
+            <i data-lucide="menu" class="w-5 h-5" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Home</a>
+        <a href="#program-studi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Program Studi</a>
+        <a href="#pendaftaran" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Pendaftaran</a>
+        <a href="#beasiswa" id="nav-beasiswa-mobile" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beasiswa</a>
+        <a href="#blog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Blog</a>
+        <div class="pt-3">
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold cursor-pointer">
+            <i data-lucide="ticket" class="w-4 h-4 text-gold-400"></i>
+            Klaim Voucher Pendidikan Rp2.500.000
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
-    <section id="beranda" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Penerimaan Mahasiswa Baru UNSERA</p>
-          <h1>Daftar UNSERA, dapatkan voucher <span class="hero-brand">Rp2.500.000</span></h1>
-          <p class="intro">Mulai pendaftaran dari halaman ini untuk mengajukan voucher potongan biaya pendidikan.</p>
-          <a class="btn hero-cta" href="#minat" data-placement="hero"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Daftar &amp; ajukan voucher</a>
-          <p class="hero-note">Syarat dan ketersediaan berlaku. Pendaftaran resmi tetap melalui portal PMB UNSERA.</p>
-        </div>
-
-        <div class="hero-paths">
-          <h2>Jalur studi</h2>
-          <a href="#program-s1"><strong>S1</strong><span>Sarjana</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#arrow-right"/></svg></a>
-          <a href="#program-s2"><strong>S2</strong><span>Magister</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#arrow-right"/></svg></a>
-          <a href="#program-rpl"><strong>RPL</strong><span>Rekognisi Pembelajaran Lampau</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#arrow-right"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="voucher" class="voucher-section" aria-labelledby="voucher-title">
-      <div class="container">
-        <h2 id="voucher-title">4 langkah mendapatkan voucher Rp2.500.000</h2>
-        <p class="section-lead">Mulai dari halaman ini. Voucher potongan biaya pendidikan aktif setelah pembayaran diverifikasi dan ketentuan PMB terpenuhi.</p>
-        <ol class="voucher-steps">
-          <li><h3>Isi formulir pendaftaran</h3><p>Mulai lewat tombol daftar, lalu lengkapi data sesuai petunjuk PMB.</p></li>
-          <li><h3>Transfer biaya pendaftaran</h3><p>Rp250.000 untuk S1 non-konversi pada promo ini. Konfirmasi nominal sesuai jalur sebelum membayar.</p></li>
-          <li><h3>Unggah bukti pembayaran</h3><p>Simpan bukti transfer dan unggah sesuai petunjuk pada proses pendaftaran.</p></li>
-          <li><h3>Verifikasi dan aktivasi voucher</h3><p>Tim PMB memeriksa pembayaran. Voucher Rp2.500.000 aktif setelah verifikasi dan syarat terpenuhi.</p></li>
-        </ol>
-        <details class="voucher-accounts">
-          <summary>Rekening pembayaran pendaftaran UNSERA</summary>
-          <dl>
-            <div><dt>Bank Syariah Indonesia (BSI)</dt><dd><strong>100-417-0136</strong><br>a.n. YPI (UNSERA)</dd></div>
-            <div><dt>Bank Tabungan Negara (BTN)</dt><dd><strong>0017101300000513</strong><br>a.n. Yayasan Pendidikan Informatika UNSERA</dd></div>
-          </dl>
-          <p>Cocokkan nomor rekening, nama penerima, dan nominal dengan instruksi terbaru di portal PMB sebelum transfer. Jangan transfer jika ada perbedaan.</p>
-          <a class="text-link" href="#tautan-qa" data-qa-url="https://pmb.unsera.ac.id/" data-purpose="official-pmb">Cek petunjuk di portal PMB</a>
-        </details>
-        <a class="btn voucher-action" href="#minat" data-placement="voucher-guide">Daftar &amp; ajukan voucher</a>
-      </div>
-    </section>
-
-    <section id="program" class="section">
-      <div class="container">
-        <h2>Bandingkan jalur studi</h2>
-        <p class="section-lead"><span class="sr-only">3</span><span class="program-count" data-path-count aria-hidden="true">3</span> pilihan berdasarkan pendidikan dan pengalamanmu.</p>
-        <div class="card-grid">
-          <article id="program-s1" class="program-card" tabindex="-1">
-            <span class="program-code">S1</span>
-            <h3>Sarjana</h3>
-            <p>Untuk lulusan SMA, SMK, atau sederajat. Contoh prodi meliputi Manajemen, Ilmu Komunikasi, dan Teknik Informatika.</p>
-            <a class="text-link" href="#tautan-qa" data-qa-url="https://unsera.ac.id/fakultas-dan-prodi/">Lihat fakultas dan prodi <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          </article>
-          <article id="program-s2" class="program-card" tabindex="-1">
-            <span class="program-code">S2</span>
-            <h3>Magister</h3>
-            <p>Untuk lulusan sarjana yang ingin melanjutkan studi. Magister Manajemen tercantum di katalog PMB.</p>
-            <a class="text-link" href="#tautan-qa" data-qa-url="https://unsera.ac.id/fakultas-dan-prodi/">Lihat pilihan program <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          </article>
-          <article id="program-rpl" class="program-card" tabindex="-1">
-            <span class="program-code">RPL</span>
-            <h3>Rekognisi Pembelajaran Lampau</h3>
-            <p>Ajukan pengakuan pembelajaran atau pengalaman kerja sebelumnya melalui asesmen sesuai ketentuan program.</p>
-            <a class="text-link" href="#tautan-qa" data-qa-url="https://info-pmb.unsera.ac.id/program-rpl/">Pelajari jalur RPL <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="biaya" class="section section-muted">
-      <div class="container">
-        <h2>Biaya pendaftaran dan syarat</h2>
-        <p class="section-lead">Rujukan panduan PMB diperiksa 11 Desember 2026. Konfirmasi tarif untuk periode dan jalur pilihanmu sebelum membayar.</p>
-        <dl class="card-grid fee-grid">
-          <div><dt>S1 non-konversi</dt><dd>Rp250.000</dd></div>
-          <div><dt>S2 / konversi</dt><dd>Rp500.000</dd></div>
-          <div><dt>RPL</dt><dd>Konfirmasi tarif</dd><dd class="fee-note">Dua halaman resmi memuat informasi berbeda.</dd></div>
-        </dl>
-        <div class="requirements">
-          <div>
-            <h3>Dokumen dasar</h3>
-            <p>Siapkan foto, identitas, dan berkas pendidikan sesuai panduan PMB. Untuk RPL, cek berkas pendukung asesmen.</p>
-          </div>
-          <div>
-            <h3>Biaya kuliah</h3>
-            <p>Rincian mengikuti program dan skema kuliah.</p>
-            <a class="text-link" href="#tautan-qa" data-qa-url="https://info-pmb.unsera.ac.id/biaya-perkuliahan/">Lihat tabel biaya resmi <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-            <a class="text-link" href="#tautan-qa" data-qa-url="https://pmb.unsera.ac.id/" data-purpose="official-pmb">Panduan PMB <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          </div>
-        </div>
-        <a class="btn" href="#minat" data-placement="fees"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Isi Form Minat</a>
-      </div>
-    </section>
-
-    <section id="minat" class="section interest-section" aria-labelledby="minat-title" tabindex="-1">
-      <div class="container split">
-        <div>
-          <h2 id="minat-title">Mulai pengajuan voucher</h2>
-          <p class="section-lead">Isi formulir minat untuk mengajukan voucher pendidikan Rp2.500.000. Pengisian formulir tidak menggantikan pendaftaran resmi di portal PMB.</p>
-          <a class="text-link interest-pmb" href="#alur">Lihat alur pendaftaran PMB <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#arrow-right"/></svg></a>
-        </div>
-
-        <div class="interest-card">
-          <fieldset aria-describedby="program-hint">
-            <legend>Pilihan studi <span>(opsional)</span></legend>
-            <div class="program-options">
-              <label><input class="sr-only" type="radio" name="demo-program" value="s1"><span aria-hidden="true" class="selected-mark">✓</span><span>S1<span class="sr-only"> Sarjana</span></span></label>
-              <label><input class="sr-only" type="radio" name="demo-program" value="s2"><span aria-hidden="true" class="selected-mark">✓</span><span>S2<span class="sr-only"> Magister</span></span></label>
-              <label><input class="sr-only" type="radio" name="demo-program" value="rpl"><span aria-hidden="true" class="selected-mark">✓</span><span>RPL<span class="sr-only"> Rekognisi Pembelajaran Lampau</span></span></label>
+  <main>
+    <!-- Hero Section with Vanta.js Interactive 3D Network Background -->
+    <section id="home" class="hero-mesh text-white relative overflow-hidden">
+      <div id="vanta-hero-bg" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-gold-200 backdrop-blur-xs">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              <span>Terakreditasi “BAIK SEKALI” oleh BAN-PT</span>
             </div>
-            <p id="program-hint" class="hint">Pilihan di sini untuk eksplorasi. Isi kembali pilihanmu di Jotform.</p>
-          </fieldset>
-          <a class="btn" href="#tautan-qa" data-qa-url="https://form.jotform.com/262082798783069" data-purpose="interest" data-placement="interest-section"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Buka formulir pengajuan</a>
-        </div>
-      </div>
-    </section>
 
-    <section id="kenali" class="section">
-      <div class="container split">
-        <div>
-          <h2>Kenali kampus UNSERA</h2>
-          <p class="section-lead">Lihat lingkungan belajar Universitas Serang Raya di Drangong, Kota Serang, melalui dokumentasi kampus.</p>
-        </div>
-        <div class="campus-links">
-          <a class="text-link" href="#tautan-qa" data-qa-url="https://unsera.ac.id/2024/08/27/unsera-kampus-modern-dan-elegan-di-kota-serang/">Dokumentasi kampus dari UNSERA <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          <a class="text-link" href="#tautan-qa" data-qa-url="https://unsera.ac.id/">Situs Universitas Serang Raya <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-          <a class="text-link" href="#tautan-qa" data-qa-url="https://info-pmb.unsera.ac.id/">Informasi PMB dan beasiswa <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-        </div>
-      </div>
-    </section>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+              Penerimaan Mahasiswa Baru
+              <span id="rn-hero-brand" class="text-gold-400 inline-block">Universitas Serang Raya</span>
+            </h1>
 
-    <section id="alur" class="section section-muted">
-      <div class="container split">
-        <div>
-          <div class="steps-art" aria-hidden="true">
-            <span class="steps-art-static"><i></i><i></i><i></i></span>
-            <span class="steps-art-player"></span>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+              Universitas Serang Raya berkomitmen menghadirkan pendidikan berkualitas untuk mencetak lulusan unggul, profesional, dan siap menghadapi dunia kerja.
+            </p>
+
+            <!-- Voucher Highlight Pill with Lottie Vector Animation -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 max-w-xl">
+              <div class="flex items-center gap-3.5">
+                <div id="lottie-voucher" class="w-12 h-12 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><i data-lucide="badge-percent" class="w-5 h-5 text-gold-400"></i></div>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-gold-200">Promo Pendaftar Baru</div>
+                  <div class="text-base sm:text-lg font-bold text-white">
+                    Voucher Pendidikan <span id="rn-hero-voucher" class="text-gold-400">Rp2.500.000</span>
+                  </div>
+                  <div class="text-xs text-slate-300 mt-0.5">Kuota terbatas untuk pendaftaran gelombang ini.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero CTAs with Button Press Animation -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-gold-400/25 cursor-pointer">
+                <span>Klaim Voucher Pendidikan Disini</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#program-studi" class="btn-press inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-md">
+                <span>Lihat Program Studi</span>
+              </a>
+            </div>
           </div>
-          <h2>Alur pendaftaran resmi</h2>
-          <p class="section-lead">Setelah menentukan pilihan, ikuti tahapan dan persyaratan di portal PMB UNSERA.</p>
-          <a class="text-link" href="#tautan-qa" data-qa-url="https://pmb.unsera.ac.id/" data-purpose="official-pmb">Buka portal PMB resmi <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#external"/></svg></a>
-        </div>
-        <ol class="steps">
-          <li><h3>Pilih program</h3><p>Cek jenjang, program studi, dan syarat yang berlaku.</p></li>
-          <li><h3>Siapkan dokumen</h3><p>Ikuti daftar persyaratan sesuai jalur di portal PMB.</p></li>
-          <li><h3>Ikuti proses PMB</h3><p>Lengkapi formulir serta tahapan pembayaran atau seleksi sesuai petunjuk portal.</p></li>
-          <li><h3>Pantau hasil</h3><p>Periksa status dan ikuti arahan registrasi dari universitas.</p></li>
-        </ol>
-      </div>
-    </section>
 
-    <section id="faq" class="section">
-      <div class="container split">
-        <div>
-          <h2>Pertanyaan umum</h2>
-          <p class="section-lead">Untuk pertanyaan lain, hubungi tim informasi UNSERA.</p>
-          <ul class="help-contacts">
-            <li><a class="text-link" href="https://wa.me/6287788902251" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#whatsapp"/></svg>WhatsApp 0877-8890-2251</a></li>
-            <li><a class="text-link" href="mailto:info@unsera.ac.id"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#mail"/></svg>info@unsera.ac.id</a></li>
-          </ul>
-        </div>
-        <div class="faq-list">
-          <details><summary>Apakah saya sudah terdaftar setelah mengisi form minat?<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chevron"/></svg></summary><p>Untuk menjadi pendaftar, buat akun dan ikuti tahapan di portal PMB resmi. Form minat dipakai untuk menyampaikan ketertarikan kuliah dan mengajukan klaim voucher.</p></details>
-          <details><summary>Di mana saya bisa mengecek biaya kuliah?<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chevron"/></svg></summary><p>Konfirmasi rincian sesuai program sebelum membayar.<br><a class="text-link" href="#biaya">Lihat bagian biaya dan syarat</a></p></details>
-          <details><summary>Dokumen apa saja yang perlu disiapkan?<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chevron"/></svg></summary><p>Siapkan foto, identitas, dan dokumen pendidikan. Cek persyaratan jalur yang kamu pilih di portal PMB.</p></details>
-          <details><summary>Apakah voucher langsung didapat?<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chevron"/></svg></summary><p>Tidak. Setelah bukti pembayaran diunggah, tim PMB memverifikasi pembayaran. Voucher aktif setelah verifikasi dan ketentuan promo terpenuhi.</p></details>
-          <details><summary>Bagaimana cara mengetahui jadwal dan syarat RPL?<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#chevron"/></svg></summary><p>Hubungi tim informasi UNSERA untuk menanyakan jadwal, ketentuan asesmen, dan pilihan kelas.</p></details>
+          <!-- Hero Right Visual -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 bg-navy-900">
+              <img
+                src="https://unsera.ac.id/wp-content/uploads/2024/08/WhatsApp-Image-2024-08-27-at-7.04.41-AM-1-jpeg.webp" referrerpolicy="no-referrer"
+                alt="Suasana Kampus Universitas Serang Raya" data-fallback="hero"
+                class="w-full h-auto object-cover aspect-[16/10]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-wrap items-end justify-between gap-3">
+                <div class="bg-white/95 backdrop-blur-md text-navy-950 rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-navy-50 flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-5 h-5 text-navy-700"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Akreditasi Institusi</div>
+                    <div class="text-sm font-extrabold text-navy-900">BAIK SEKALI · BAN-PT</div>
+                  </div>
+                </div>
+                <div class="bg-navy-950/85 backdrop-blur-md text-white border border-white/15 rounded-2xl px-4 py-2.5 text-xs font-medium flex items-center gap-2">
+                  <i data-lucide="laptop" class="w-4 h-4 text-gold-400"></i>
+                  Blended Learning &amp; Online PMB
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section reading" aria-labelledby="reading-title">
-      <div class="container reading-inner">
-        <div class="reading-heading"><div><p class="eyebrow">Panduan calon mahasiswa</p><h2 id="reading-title">Bacaan untuk langkah berikutnya</h2></div><a class="text-link reading-all" href="blog/">Lihat semua artikel <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#arrow-right"/></svg></a></div>
-        <ul class="reading-grid" id="reading-grid"><li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Pilihan Kuliah</p><h3><a href="blog/persiapan-kuliah-s1-setelah-sma-smk/">Lulus SMA atau SMK? Siapkan Langkah Kuliah S1 di UNSERA</a></h3><p class="reading-summary">Checklist untuk lulusan SMA/SMK yang sedang menentukan langkah dari sekolah menuju perkuliahan.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">RPL &amp; Studi Lanjut</p><h3><a href="blog/mahasiswa-pindahan-vs-rpl/">Mahasiswa Pindahan vs RPL: Mana Jalur yang Perlu Dikonsultasikan?</a></h3><p class="reading-summary">Kenali perbedaan riwayat kuliah, pengalaman kerja, dan bukti yang perlu dinilai sebelum menentukan jalur.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">RPL &amp; Studi Lanjut</p><h3><a href="blog/portofolio-rpl-pengalaman-kerja/">Cara Menyusun Portofolio RPL dari Pengalaman Kerja</a></h3><p class="reading-summary">Panduan menyusun bukti pengalaman kerja yang relevan, dapat ditelusuri, dan aman untuk konsultasi RPL.</p></li></ul>
-        <template id="reading-pool"><ul><li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">RPL &amp; Studi Lanjut</p><h3><a href="blog/persiapan-kuliah-magister-s2/">Persiapan Kuliah S2: Menilai Tujuan, Waktu, dan Topik Studi</a></h3><p class="reading-summary">Panduan menentukan kesiapan studi magister bagi lulusan sarjana dan profesional yang ingin melanjutkan pendidikan.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Pilihan Kuliah</p><h3><a href="blog/memilih-prodi-sesuai-minat/">Cara Memilih Prodi Sesuai Minat, Bukan Sekadar Ikut Teman</a></h3><p class="reading-summary">Matriks keputusan untuk membandingkan pilihan prodi berdasarkan minat, aktivitas belajar, dan kesiapan pribadi.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Persiapan Dokumen</p><h3><a href="blog/cara-scan-berkas-pendaftaran-kuliah/">Cara Scan Berkas Pendaftaran Kuliah dengan HP agar Terbaca</a></h3><p class="reading-summary">Langkah praktis memindai dokumen dengan HP dan memeriksa file sebelum diunggah.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Persiapan Dokumen</p><h3><a href="blog/menyiapkan-ijazah-transkrip/">Menyiapkan Ijazah dan Transkrip untuk Kuliah: Apa yang Perlu Dicek?</a></h3><p class="reading-summary">Panduan memeriksa kelengkapan dokumen pendidikan untuk calon mahasiswa baru, pindahan dan studi lanjut.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Biaya &amp; Perencanaan</p><h3><a href="blog/anggaran-semester-pertama-kuliah/">Cara Menyusun Anggaran Semester Pertama Kuliah di Serang</a></h3><p class="reading-summary">Contoh tabel anggaran yang bisa diisi sesuai kondisi keluarga, jarak kampus, dan skema pembayaran.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Biaya &amp; Perencanaan</p><h3><a href="blog/membaca-komponen-biaya-kuliah/">Cara Membaca Komponen Biaya Kuliah: Pendaftaran, Semester, dan Tambahan</a></h3><p class="reading-summary">Panduan membaca tabel biaya dan meminta rincian tertulis sebelum memilih skema pembayaran.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Biaya &amp; Perencanaan</p><h3><a href="blog/checklist-sebelum-bayar-pmb/">Checklist Verifikasi Sebelum Membayar Biaya PMB</a></h3><p class="reading-summary">Daftar pemeriksaan sebelum transfer biaya pendaftaran atau registrasi agar tidak mengikuti instruksi yang keliru.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Konsultasi &amp; Kampus</p><h3><a href="blog/checklist-konsultasi-prodi/">Checklist Pertanyaan Saat Konsultasi Program Studi UNSERA</a></h3><p class="reading-summary">Daftar pertanyaan terarah agar konsultasi menghasilkan informasi yang bisa dipakai untuk membandingkan prodi.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Konsultasi &amp; Kampus</p><h3><a href="blog/cara-cek-akreditasi-kampus-dan-prodi/">Akreditasi Kampus dan Prodi Berbeda: Begini Cara Mengeceknya</a></h3><p class="reading-summary">Panduan membaca status akreditasi sesuai institusi, prodi dan jenjang tanpa menyamakan keduanya.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Konsultasi &amp; Kampus</p><h3><a href="blog/pertanyaan-saat-kunjungan-kampus/">7 Pertanyaan Penting Saat Kunjungan Kampus UNSERA</a></h3><p class="reading-summary">Panduan observasi kampus untuk calon mahasiswa dan orang tua sebelum mengambil keputusan kuliah.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Panduan PMB</p><h3><a href="blog/beda-form-minat-voucher-pmb/">Form Minat, Klaim Voucher, dan PMB Resmi UNSERA: Apa Bedanya?</a></h3><p class="reading-summary">Kenali status setelah mengisi Jotform dan bedakan pengajuan minat dari registrasi resmi.</p></li>
-<li class="reading-card"><svg class="icon reading-symbol" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#program"/></svg><p class="reading-topic">Panduan PMB</p><h3><a href="blog/langkah-setelah-konsultasi-kuliah/">Apa yang Harus Dilakukan Setelah Konsultasi Kuliah?</a></h3><p class="reading-summary">Panduan tindak lanjut setelah memperoleh informasi dari tim PMB, tanpa terburu-buru membayar atau mendaftar ulang.</p></li></ul></template>
+    <!-- Animation Move 3: Grounded Number Counter Strip -->
+    <section id="stats-counter" class="bg-white border-b border-slate-200/80 py-8 sm:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Voucher Pendidikan</div>
+            <div class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy-900 tabular-nums counter-value" data-target="2500000" data-prefix="Rp" data-format="id">Rp2.500.000</div>
+            <div class="text-xs text-slate-500 mt-1">Potongan biaya kuliah</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Keunggulan Kampus</div>
+            <div class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy-900 tabular-nums counter-value" data-target="10" data-suffix=" Poin" data-format="plain">10 Poin</div>
+            <div class="text-xs text-slate-500 mt-1">Fasilitas &amp; fleksibilitas</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pilihan Jenjang</div>
+            <div class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy-900 tabular-nums counter-value" data-target="3" data-suffix=" Program" data-format="plain">3 Program</div>
+            <div class="text-xs text-slate-500 mt-1">Sarjana S1, Magister S2 &amp; RPL</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 text-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Biaya Daftar S1</div>
+            <div class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-extrabold text-gold-600 tabular-nums counter-value" data-target="250000" data-prefix="Rp" data-format="id">Rp250.000</div>
+            <div class="text-xs text-slate-500 mt-1">Registrasi online Portal PMB</div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="closing">
-      <div class="container split">
-        <div><h2>Sudah punya pilihan studi?</h2><p>Sampaikan minatmu dan cari tahu langkah selanjutnya.</p></div>
-        <a class="btn" href="#minat" data-placement="closing"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Isi Form Minat</a>
+
+    <!-- Section 1: Kenapa harus daftar sekarang? -->
+    <section id="kenapa-daftar" class="py-18 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Keuntungan Daftar Awal</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+            Kenapa harus <span id="rn-kenapa">daftar sekarang?</span>
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base">
+            Amankan kesempatan terbaik Anda untuk bergabung di Universitas Serang Raya pada gelombang pendaftaran saat ini.
+          </p>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bento-card rounded-3xl border border-slate-200/80 bg-white p-7 hover:border-navy-200">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-xs">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Kursi Terbatas</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Kuota setiap program studi terbatas. Daftar lebih awal untuk mengamankan kursi pada gelombang ini.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bento-card rounded-3xl border border-slate-200/80 bg-white p-7 hover:border-navy-200">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-xs">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Hemat Biaya</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Kurangi biaya kuliah Anda dengan voucher pendidikan khusus bagi pendaftar baru.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bento-card rounded-3xl border border-slate-200/80 bg-white p-7 hover:border-navy-200">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-xs">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Proses Mudah</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Daftar secara online dengan proses cepat, mudah, dan praktis hanya dalam beberapa langkah.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bento-card rounded-3xl border border-slate-200/80 bg-white p-7 hover:border-navy-200">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-xs">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Peluang Karier</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Wujudkan masa depan yang lebih cerah dengan pendidikan yang relevan dengan kebutuhan industri.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-navy-900/20 cursor-pointer">
+            <i data-lucide="ticket" class="w-4 h-4 text-gold-400"></i>
+            <span>Klaim Voucher pendidikan disini</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Pilihan program untuk masa depan (with Sliding Tab Indicator Animation) -->
+    <section id="program-studi" class="py-18 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Jenjang Pendidikan</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+            Pilihan program untuk masa depan
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base">
+            Temukan jalur pendidikan yang sesuai dengan target akademik dan pengembangan karier Anda.
+          </p>
+
+          <!-- Sliding Tab Indicator Bar -->
+          <div class="mt-8 inline-flex max-w-full overflow-x-auto p-1.5 rounded-full bg-white border border-slate-200/90 shadow-[0_6px_24px_rgba(0,38,74,0.06)] tab-track" role="tablist" aria-label="Filter Jenjang Program Studi" id="program-tablist">
+            <div id="program-tab-indicator" aria-hidden="true"></div>
+            <button type="button" role="tab" aria-selected="true" data-tab-filter="all" class="program-tab relative z-10 px-5 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors text-white cursor-pointer whitespace-nowrap">
+              Semua Program
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-filter="s1" class="program-tab relative z-10 px-5 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors text-slate-600 hover:text-navy-900 cursor-pointer whitespace-nowrap">
+              Sarjana (S1)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-filter="s2" class="program-tab relative z-10 px-5 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors text-slate-600 hover:text-navy-900 cursor-pointer whitespace-nowrap">
+              Magister (S2)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-filter="rpl" class="program-tab relative z-10 px-5 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors text-slate-600 hover:text-navy-900 cursor-pointer whitespace-nowrap">
+              Program RPL
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-7" id="program-cards-grid">
+          <!-- Program S1 -->
+          <article data-program-card="s1" class="program-card bento-card bg-white rounded-3xl border border-slate-200/80 p-8 flex flex-col justify-between hover:border-navy-200">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-200">
+                  Biaya Daftar Rp250.000
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 tracking-tight">PROGRAM SARJANA (S1)</h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Beragam program studi terakreditasi dengan kurikulum yang relevan dan siap menghadapi kebutuhan dunia kerja.
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button type="button" data-program-modal="s1" class="btn-press w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm cursor-pointer">
+                <span>Lihat program S1</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Program S2 -->
+          <article data-program-card="s2" class="program-card bento-card bg-white rounded-3xl border border-slate-200/80 p-8 flex flex-col justify-between hover:border-navy-200">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center">
+                  <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-200">
+                  Biaya Daftar Rp500.000
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 tracking-tight">PROGRAM MAGISTER (S2)</h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Tingkatkan kompetensi, perluas jaringan profesional, dan percepat jenjang karier bersama program Magister UNSERA.
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button type="button" data-program-modal="s2" class="btn-press w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm cursor-pointer">
+                <span>Lihat program S2</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Program RPL -->
+          <article data-program-card="rpl" class="program-card bento-card bg-white rounded-3xl border border-slate-200/80 p-8 flex flex-col justify-between hover:border-navy-200">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center">
+                  <i data-lucide="briefcase-business" class="w-6 h-6"></i>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gold-50 text-gold-600 border border-gold-200">
+                  Biaya Daftar Rp500.000
+                </span>
+              </div>
+              <h3 class="text-xl font-extrabold text-navy-900 tracking-tight">PROGRAM RPL</h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Kuliah fleksibel bagi para profesional. Pengalaman kerja Anda dapat diakui sebagai bagian dari proses pembelajaran.
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button type="button" data-program-modal="rpl" class="btn-press w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm cursor-pointer">
+                <span>Lihat program RPL</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Mengapa harus UNSERA? -->
+    <section id="keunggulan" class="py-18 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: 10 Checklist Points -->
+          <div class="lg:col-span-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Keunggulan Kampus</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+              Mengapa harus UNSERA?
+            </h2>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base">
+              Dirancang untuk mendukung prestasi akademik sekaligus fleksibilitas belajar bagi lulusan baru maupun profesional.
+            </p>
+
+            <ul class="mt-8 grid sm:grid-cols-2 gap-3.5">
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Terakreditasi <span id="rn-baik-sekali" class="font-bold text-navy-900">“BAIK SEKALI”</span> oleh BAN-PT.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Dosen Professional &amp; Berpengalaman.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Fasilitas Lengkap &amp; Modern.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Lokasi Strategis di Banten.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Biaya Kuliah Terjangkau.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Program Studi Relevan.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Jadwal Kuliah Fleksibel.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Blended Learning (Offline &amp; Online).</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Pilihan LULUS tanpa Skripsi.</span>
+              </li>
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span class="text-sm font-medium text-slate-800">Alumni tersebar di perusahaan ternama.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Campus Facilities Visual Showcase + Lottie Emblem -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-navy-950 relative group">
+              <img
+                src="https://unsera.ac.id/wp-content/uploads/2024/07/WhatsApp-Image-2024-07-17-at-13.52.19-1-1024x683.webp" referrerpolicy="no-referrer"
+                alt="Fasilitas Ruang Belajar Modern Kampus UNSERA" data-fallback="facility"
+                class="w-full h-auto object-cover aspect-[16/10] group-hover:scale-[1.02] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent"></div>
+              <div class="absolute top-4 right-4 w-14 h-14 rounded-2xl bg-navy-950/75 backdrop-blur-md border border-white/15 flex items-center justify-center">
+                <div id="lottie-campus" class="w-11 h-11" aria-hidden="true"></div>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 p-6 sm:p-7 text-white">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-200 text-xs font-semibold mb-3">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  Lingkungan Belajar Modern
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold">Fasilitas Lengkap &amp; Pembelajaran Blended Learning</h3>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Berlokasi strategis di Jl. Raya Cilegon Km.5, Drangong, Kota Serang, Banten — mendukung kuliah tatap muka maupun online.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3.5: UNSERA Dalam Angka (Animated Number Counter) -->
+    <section id="unsera-angka" class="py-14 sm:py-16 bg-navy-900 text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">UNSERA Dalam Angka</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Dipercaya Ribuan Mahasiswa &amp; Lulusan</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-gold-400 tabular-nums counter-value" data-target="21" data-format="id">21</div>
+            <div class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-200">PROGRAM STUDI</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums counter-value" data-target="169" data-format="id">169</div>
+            <div class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-200">JUMLAH DOSEN</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-gold-400 tabular-nums counter-value" data-target="32" data-format="id">32</div>
+            <div class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-200">DOSEN GELAR DOKTOR</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/15 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums counter-value" data-target="3769" data-format="id">3.769</div>
+            <div class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-200">MAHASISWA AKTIF</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/15 transition-colors col-span-2 sm:col-span-1">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-gold-400 tabular-nums counter-value" data-target="13352" data-format="id">13.352</div>
+            <div class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-200">JUMLAH LULUSAN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Testimoni Mahasiswa & Alumni -->
+    <section class="py-18 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Cerita Mahasiswa &amp; Alumni</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">Testimoni Mahasiswa</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600">
+            Pengalaman nyata mahasiswa dan alumni Universitas Serang Raya yang telah berkarya di berbagai bidang.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Testimoni 1 -->
+          <figure class="bento-card bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between hover:border-gold-200">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <blockquote class="text-base font-medium text-navy-950 leading-relaxed">
+                “Dosen-dosennya keren dan peduli, fasilitas lengkap dan banyak kegiatan menarik.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0">AN</div>
+              <div>
+                <div class="font-bold text-navy-900 text-sm">Afiza Nurlisa</div>
+                <div class="text-xs text-slate-500">Prodi Management</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimoni 2 -->
+          <figure class="bento-card bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between hover:border-gold-200">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <blockquote class="text-sm sm:text-base font-medium text-navy-950 leading-relaxed">
+                “Kampus Unsera merupakan kampus yang memiliki kualifikasi nasional dan merupakan kampus swasta terbaik di kota Serang dan Cilegon dengan bangunan gedung sangat baik, representatif serta kekinian. Tenaga pengajar selain dari akademisi juga banyak dari kalangan praktisi sehingga memadukan teori dan praktik dunia kerja.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0">HS</div>
+              <div>
+                <div class="font-bold text-navy-900 text-sm">Heri Setiawan</div>
+                <div class="text-xs text-slate-500">Senior Management System, PT. Krakatau Bandar Samudera</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimoni 3 -->
+          <figure class="bento-card bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between hover:border-gold-200">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <blockquote class="text-sm sm:text-base font-medium text-navy-950 leading-relaxed">
+                “Kuliah di jurusan Akuntansi UNSERA itu enjoy. Punya dosen-dosen yang mumpuni dan kompeten di bidangnya. UNSERA adalah tempat berkembang yang baik asalkan kita bisa memanfaatkan waktu kuliah sebaik dan semaksimal mungkin.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0">KK</div>
+              <div>
+                <div class="font-bold text-navy-900 text-sm">Kiki Khoifin</div>
+                <div class="text-xs text-slate-500">Beasiswa Universitas Mae Fah Luang Thailand</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimoni 4 -->
+          <figure class="bento-card bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between hover:border-gold-200">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <blockquote class="text-sm sm:text-base font-medium text-navy-950 leading-relaxed">
+                “Saya merasakan banyak manfaat dan ilmu saat kuliah khususnya di jurusan Ilmu Komunikasi. Saya bertemu dan berkomunikasi dengan banyak orang, belajar teknik lobi dan negosiasi, marketing, public relations, dan customer relationship management.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0">AR</div>
+              <div>
+                <div class="font-bold text-navy-900 text-sm">Arief Reka Maulana</div>
+                <div class="text-xs text-slate-500">Account Manager, Telkom Indonesia</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimoni 5 -->
+          <figure class="bento-card bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2 hover:border-gold-200">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5">
+                <i data-lucide="quote" class="w-5 h-5"></i>
+              </div>
+              <blockquote class="text-base sm:text-lg font-medium text-navy-950 leading-relaxed">
+                “Selama saya berkuliah di Unsera, saya merasa fasilitasnya lengkap dan baru yang dapat menunjang proses belajar. Sehingga proses pembelajaran terasa nyaman dan mudah.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0">GN</div>
+              <div>
+                <div class="font-bold text-navy-900 text-sm">Guruh Nurijal, S.T.</div>
+                <div class="text-xs text-slate-500">PT. Shell Manufacturing Indonesia</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: PENDAFTARAN MAHASISWA BARU (Urgency Countdown) -->
+    <section id="pendaftaran" class="countdown-mesh text-white py-18 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-200 text-xs font-bold uppercase tracking-widest mb-4">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          Informasi Penerimaan Mahasiswa Baru
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+          PENDAFTARAN MAHASISWA BARU
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          Ajukan <span id="rn-countdown-voucher" class="text-gold-400 font-bold">Voucher Pendidikan Rp2.500.000</span> melalui formulir resmi. Cek jadwal dan ketersediaan voucher ke tim PMB UNSERA.
+        </p>
+
+        <div class="mt-9">
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-gold-400/30 cursor-pointer">
+            <span>PENDAFTARAN KLIK DISINI!</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5.5: Alur Klaim Voucher & Rekening Pembayaran Administrasi -->
+    <section id="alur-voucher" class="py-18 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Part A: 4 Langkah Mudah Dapatkan Voucher Rp2.500.000 -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="max-w-xl">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 text-white text-xs font-bold mb-3">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-400"></i>
+                Daftar Mudah, Kuliah Makin Dekat!
+              </span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight leading-tight">
+                4 Langkah Mudah <span class="text-gold-500">Dapatkan Voucher</span> Rp2.500.000
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+                Daftar sekarang dan wujudkan masa depanmu bersama UNSERA!
+              </p>
+            </div>
+            <div class="shrink-0">
+              <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-bold text-sm shadow-sm cursor-pointer">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>Mulai Langkah 1 Sekarang</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative pt-4">
+            <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 step-connector pointer-events-none" aria-hidden="true"></div>
+            <!-- Step 1 -->
+            <div class="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-center hover:bg-white hover:shadow-md hover:border-navy-200 transition-all">
+              <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center mx-auto -mt-10 mb-4 shadow-md ring-4 ring-white">1</div>
+              <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-900">Isi Formulir</h3>
+              <p class="mt-1 text-sm text-slate-600">Pendaftaran</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-center hover:bg-white hover:shadow-md hover:border-gold-200 transition-all">
+              <div class="w-9 h-9 rounded-full bg-gold-400 text-navy-950 font-extrabold text-sm flex items-center justify-center mx-auto -mt-10 mb-4 shadow-md ring-4 ring-white">2</div>
+              <div class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="landmark" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-900">Transfer Biaya Pendaftaran Rp250.000</h3>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">ke Rekening Resmi UNSERA</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-center hover:bg-white hover:shadow-md hover:border-navy-200 transition-all">
+              <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center mx-auto -mt-10 mb-4 shadow-md ring-4 ring-white">3</div>
+              <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-900">Upload Bukti</h3>
+              <p class="mt-1 text-sm text-slate-600">Pembayaran</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-center hover:bg-white hover:shadow-md hover:border-gold-200 transition-all">
+              <div class="w-9 h-9 rounded-full bg-gold-400 text-navy-950 font-extrabold text-sm flex items-center justify-center mx-auto -mt-10 mb-4 shadow-md ring-4 ring-white">4</div>
+              <div class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="badge-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-navy-900">Verifikasi &amp; Voucher</h3>
+              <p class="mt-1 text-sm font-semibold text-gold-600">Rp2.500.000 Aktif</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Rekening Pembayaran Pendaftaran & Administrasi -->
+        <div class="rounded-3xl bg-navy-900 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-extrabold uppercase tracking-wider mb-3">
+              Pendaftaran &amp; Administrasi
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Rekening Pembayaran Resmi UNSERA
+            </h2>
+          </div>
+
+          <div class="grid lg:grid-cols-11 gap-5 items-center max-w-5xl mx-auto">
+            <!-- Bank BSI Card -->
+            <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-lg border-2 border-teal-500/30">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200">
+                  <span class="font-extrabold text-teal-700 text-base tracking-tight">BSI</span>
+                  <span class="text-[11px] font-semibold text-teal-700/80 hidden sm:inline">Bank Syariah Indonesia</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">Resmi</span>
+              </div>
+              <div class="text-sm font-bold text-navy-900">Bank Syariah Indonesia (BSI)</div>
+              <div class="mt-3 rounded-xl bg-teal-700 text-white px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="landmark" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                  <span class="font-mono font-extrabold text-base sm:text-lg tracking-wider truncate">100 - 417 - 0136</span>
+                </div>
+                <button type="button" data-copy-rek="1004170136" data-bank-name="BSI" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin</span>
+                </button>
+              </div>
+              <div class="mt-3 text-sm font-bold text-navy-900">a/n YPI (UNSERA)</div>
+            </div>
+
+            <!-- ATAU Divider -->
+            <div class="lg:col-span-1 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-gold-400 text-navy-950 font-extrabold text-xs tracking-wider flex items-center justify-center shadow-lg ring-4 ring-white/20">
+                ATAU
+              </div>
+            </div>
+
+            <!-- Bank BTN Card -->
+            <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-lg border-2 border-navy-200">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-50 border border-navy-200">
+                  <span class="font-extrabold text-navy-700 text-base tracking-tight">BTN</span>
+                  <span class="text-[11px] font-semibold text-navy-700/80 hidden sm:inline">Bank Tabungan Negara</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">Resmi</span>
+              </div>
+              <div class="text-sm font-bold text-navy-900">Bank Tabungan Negara (BTN)</div>
+              <div class="mt-3 rounded-xl bg-navy-700 text-white px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="landmark" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                  <span class="font-mono font-extrabold text-sm sm:text-base tracking-wide truncate">0017101300000513</span>
+                </div>
+                <button type="button" data-copy-rek="0017101300000513" data-bank-name="BTN" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin</span>
+                </button>
+              </div>
+              <div class="mt-3 text-sm font-bold text-navy-900">a/n YAYASAN PENDIDIKAN INFORMATIKA UNSERA</div>
+            </div>
+          </div>
+
+          <!-- Security Reminder Pill -->
+          <div class="mt-8 max-w-2xl mx-auto rounded-2xl bg-white/10 border border-gold-400/50 px-5 py-3.5 flex items-center justify-center gap-3 text-center sm:text-left">
+            <i data-lucide="shield-check" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              <span class="font-semibold text-white">Cocokkan nomor rekening, nama penerima, dan nominal dengan instruksi terbaru dari PMB sebelum transfer.</span>
+              <span class="text-gold-200 font-medium"> Simpan bukti pembayaran untuk proses verifikasi.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Pertanyaan Umum (FAQ) & Beasiswa -->
+    <section id="beasiswa" class="py-18 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Sticky Intro & Quick Help Card -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-50 text-navy-800 text-xs font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-gold-600"></i>
+                Informasi PMB
+              </span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight leading-tight">
+                Pertanyaan Umum
+              </h2>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Temukan jawaban cepat seputar biaya pendaftaran, persyaratan, jadwal gelombang, beasiswa, dan kelas karyawan/RPL.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="faq-toggle-all" class="btn-press inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-navy-50 hover:border-navy-200 text-xs font-bold text-navy-900 cursor-pointer">
+                <i data-lucide="chevrons-down-up" class="w-3.5 h-3.5 text-navy-700"></i>
+                <span id="faq-toggle-all-label">Buka Semua</span>
+              </button>
+            </div>
+
+            <div class="rounded-3xl bg-navy-900 text-white p-6 shadow-lg relative overflow-hidden">
+              <div class="text-xs font-bold uppercase tracking-widest text-gold-400">Butuh Bantuan Langsung?</div>
+              <p class="mt-2 text-sm text-slate-200 leading-relaxed">
+                Masih ada pertanyaan seputar prodi, beasiswa, atau konversi RPL? Konsultasi gratis dengan Tim PMB UNSERA.
+              </p>
+              <a href="https://wa.me/6287788902251" target="_blank" rel="noopener noreferrer" class="btn-press mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-xs sm:text-sm">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Chat WhatsApp Tim PMB</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Smooth Accordion List -->
+          <div class="lg:col-span-8 space-y-4" id="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="true">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="true">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">01</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Berapa biaya pendaftaran di UNSERA?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>Biaya pendaftaran di Universitas Serang Raya (UNSERA) disesuaikan dengan jenjang pendidikan yang dipilih:</p>
+                  <ul class="space-y-1.5 list-disc pl-5 text-slate-700 font-medium">
+                    <li>Program Sarjana (S1): Rp250.000</li>
+                    <li>Program Magister (S2): Rp500.000</li>
+                    <li>Program Rekognisi Pembelajaran Lampau (RPL): Rp500.000</li>
+                  </ul>
+                  <p>Setelah melakukan pembayaran, calon mahasiswa dapat melanjutkan proses pendaftaran dengan mengunggah bukti pembayaran melalui Portal PMB UNSERA.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="false">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">02</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Apa saja persyaratan pendaftaran?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>Untuk mendaftar di Universitas Serang Raya (UNSERA), calon mahasiswa perlu menyiapkan beberapa dokumen berikut:</p>
+                  <ul class="space-y-1.5 list-disc pl-5 text-slate-700">
+                    <li>Fotokopi atau scan KTP/Kartu Identitas.</li>
+                    <li>Fotokopi atau scan ijazah atau Surat Keterangan Lulus (SKL) bagi lulusan yang belum menerima ijazah.</li>
+                    <li>Pas foto terbaru.</li>
+                    <li>Mengisi formulir pendaftaran secara online melalui Portal PMB.</li>
+                    <li>Membayar biaya pendaftaran sesuai jenjang yang dipilih.</li>
+                    <li>Mengunggah bukti pembayaran dan dokumen persyaratan melalui Portal PMB.</li>
+                  </ul>
+                  <p>Setelah seluruh persyaratan dinyatakan lengkap, calon mahasiswa dapat mengikuti tahapan seleksi masuk sesuai jadwal yang telah ditentukan oleh UNSERA.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="false">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">03</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Kapan periode waktu pendaftaran?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>Pendaftaran Mahasiswa Baru Universitas Serang Raya (UNSERA) dibuka setiap tahun akademik dan dilaksanakan dalam beberapa gelombang. Calon mahasiswa dapat mendaftar selama periode pendaftaran masih berlangsung hingga kuota pada masing-masing gelombang terpenuhi.</p>
+                  <p>Untuk mengetahui jadwal gelombang yang sedang dibuka, batas akhir pendaftaran, serta informasi terbaru mengenai PMB, silakan mengunjungi Portal PMB UNSERA atau menghubungi tim admisi UNSERA.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 (Beasiswa) -->
+            <div id="faq-beasiswa" class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="false">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">04</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Apakah tersedia beasiswa?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>Ya. Universitas Serang Raya (UNSERA) menyediakan berbagai program beasiswa bagi calon mahasiswa maupun mahasiswa aktif sesuai dengan syarat dan ketentuan yang berlaku.</p>
+                  <p>Jenis beasiswa dapat berasal dari pemerintah, mitra kerja sama, program prestasi akademik maupun non-akademik, serta program beasiswa internal UNSERA. Informasi mengenai jenis beasiswa, persyaratan, jadwal pendaftaran, dan kuota akan diumumkan melalui kanal resmi UNSERA.</p>
+                  <p>Untuk informasi lebih lanjut, silakan menghubungi Tim PMB UNSERA atau mengunjungi website resmi UNSERA.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="false">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">05</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Bagaimana sistem pembayaran kuliah?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>UNSERA menyediakan sistem pembayaran biaya kuliah yang fleksibel untuk memudahkan mahasiswa dalam menyelesaikan kewajiban akademiknya.</p>
+                  <p>Biaya kuliah dapat dibayarkan sesuai ketentuan yang berlaku pada setiap semester melalui metode pembayaran yang telah ditentukan oleh UNSERA. Informasi mengenai besaran biaya, jadwal pembayaran, dan tata cara pembayaran akan diberikan setelah calon mahasiswa dinyatakan diterima.</p>
+                  <p>Apabila membutuhkan informasi lebih lanjut mengenai biaya kuliah atau skema pembayaran, silakan menghubungi Tim PMB UNSERA untuk mendapatkan penjelasan sesuai program studi yang dipilih.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item rounded-3xl border border-slate-200/90 bg-slate-50/60" data-open="false">
+              <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+                <span class="flex items-center gap-3.5">
+                  <span class="text-xs font-extrabold text-gold-600 bg-gold-50 border border-gold-200 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">06</span>
+                  <span class="font-bold text-navy-900 text-sm sm:text-base">Apakah ada kelas karyawan / RPL?</span>
+                </span>
+                <span class="faq-icon-wrap w-8 h-8 rounded-full bg-slate-200/70 text-slate-600 inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-6 pb-6 pl-6 sm:pl-[4.25rem] text-sm text-slate-600 leading-relaxed space-y-3">
+                  <p>Ya. Universitas Serang Raya (UNSERA) menyediakan Program Kelas Karyawan dan Program Rekognisi Pembelajaran Lampau (RPL) bagi calon mahasiswa yang ingin melanjutkan pendidikan dengan jadwal yang lebih fleksibel.</p>
+                  <p>Program RPL memberikan kesempatan bagi calon mahasiswa untuk memperoleh pengakuan atas pengalaman kerja atau pembelajaran sebelumnya melalui proses asesmen sesuai ketentuan yang berlaku. Sementara itu, Kelas Karyawan dirancang untuk memudahkan mahasiswa yang sedang bekerja agar tetap dapat mengikuti perkuliahan.</p>
+                  <p>Untuk informasi mengenai program studi yang tersedia, persyaratan, jadwal perkuliahan, dan mekanisme pendaftaran, silakan menghubungi Tim PMB UNSERA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Berita Update Terkini -->
+    <section id="blog" class="py-18 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Artikel &amp; Panduan</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight">
+              Berita Update Terkini
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 max-w-md">
+            Panduan lengkap seputar jurusan, biaya kuliah, jadwal PMB 2026, dan cara klaim voucher pendidikan UNSERA.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles-grid">
+          <!-- Articles rendered dynamically from grounded array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Interactive Three.js 3D Kampus UNSERA -->
+    <section id="kampus-3d" class="py-16 sm:py-22 bg-white border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[2rem] bg-navy-950 text-white overflow-hidden shadow-2xl border border-navy-800/80 relative">
+          <div class="grid lg:grid-cols-12 items-stretch">
+            <!-- Left Info & Authentic UNSERA Facility Zone Switcher -->
+            <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6 relative z-10 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950">
+              <div class="space-y-4">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-200 text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="box" class="w-3.5 h-3.5 text-gold-400"></i>
+                  Tur Virtual 3D Fasilitas UNSERA
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+                  Eksplorasi Fasilitas Kampus <span class="text-gold-400">UNSERA</span>
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Pilih zona nyata kampus UNSERA di bawah untuk mengarahkan kamera 3D ke Gedung A (6 Lantai &amp; Eightmart), Rachmatoellah Convention Hall, Gedung C Pusat Lab, Lapangan Futsal &amp; Lasera Food Court, hingga area parkir mobil luas.
+                </p>
+              </div>
+
+              <!-- 6 Authentic Campus Zone Pills -->
+              <div class="space-y-3">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Pilih Zona Fasilitas Kampus</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-cam-mode="aerial" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-gold-400 text-navy-950 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
+                    <span>Tampilan Udara</span>
+                  </button>
+                  <button type="button" data-cam-mode="gedung-a" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <span>Gedung A &amp; UCC</span>
+                  </button>
+                  <button type="button" data-cam-mode="rch" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="building-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <span>Convention Hall</span>
+                  </button>
+                  <button type="button" data-cam-mode="lab" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="cpu" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <span>Gedung C &amp; Lab</span>
+                  </button>
+                  <button type="button" data-cam-mode="futsal" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="trophy" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <span>Futsal &amp; Lasera</span>
+                  </button>
+                  <button type="button" data-cam-mode="parkir" class="cam-mode-btn btn-press px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 text-left flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="car" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <span>Parkir Mobil Luas</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" id="toggle-3d-night" class="btn-press px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="moon" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span id="night-label">Mode Malam</span>
+                  </button>
+                  <button type="button" id="toggle-3d-spin" class="btn-press px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-gold-200 border border-white/15 inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="pause" class="w-3.5 h-3.5" id="spin-icon"></i>
+                    <span id="spin-label">Jeda Rotasi</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" class="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-gold-400/20 cursor-pointer">
+                  <span>Daftar &amp; Klaim Voucher Rp2.500.000</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Three.js 3D Canvas + Dynamic Grounded Facility Card -->
+            <div class="lg:col-span-7 relative min-h-[400px] sm:min-h-[500px] bg-gradient-to-b from-[#0a4b8a] via-[#003366] to-[#001a35]" id="three-campus-wrap">
+              <canvas id="three-campus-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+              <!-- Top Hint Pill -->
+              <div class="absolute top-4 right-4 pointer-events-none">
+                <span class="px-3 py-1.5 rounded-full bg-navy-950/75 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-slate-200 inline-flex items-center gap-1.5">
+                  <i data-lucide="move" class="w-3 h-3 text-gold-400"></i>
+                  Geser untuk putar 3D
+                </span>
+              </div>
+
+              <!-- Dynamic Active Zone Card with Grounded Facility Chips -->
+              <div class="absolute bottom-4 left-4 right-4 pointer-events-none">
+                <div class="bg-navy-950/85 backdrop-blur-xl border border-white/15 rounded-2xl p-4 sm:p-5 shadow-xl max-w-xl">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    <span id="zone-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Tampilan Udara · Kampus UNSERA</span>
+                  </div>
+                  <h3 id="zone-title" class="text-sm sm:text-base font-extrabold text-white">Kampus Modern &amp; Lengkap di Kota Serang</h3>
+                  <p id="zone-desc" class="mt-1 text-xs text-slate-300 leading-relaxed">
+                    Menghadirkan Gedung A (6 Lantai + 2 Lift &amp; Eightmart), Rachmatoellah Convention Hall berkapasitas 1.400 orang, Gedung C Pusat Laboratorium, Lapangan Futsal, Lasera Food Court, Free Wi-Fi, dan parkir mobil luas.
+                  </p>
+                  <div id="zone-chips" class="mt-2.5 flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-gold-200">21 Program Studi</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-slate-200">Free Wi-Fi Kampus</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-slate-200">Parkir Mobil Luas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="footer">
-    <div class="container footer-grid">
-      <div>
-        <a class="brand" href="#beranda"><img src="assets/images/logo-unsera.png" alt="Universitas Serang Raya" width="800" height="350"></a>
-        <h3>Tentang Kami</h3>
-        <p>Universitas Serang Raya berkomitmen menghadirkan pendidikan berkualitas untuk mencetak lulusan unggul, profesional, dan siap menghadapi dunia kerja.</p>
-      </div>
-      <div>
-        <h3>Kontak Kami</h3>
-        <address>Jl. Raya Cilegon Km. 5<br>Drangong, Kota Serang<br>Banten 42162</address>
-        <a class="text-link" href="tel:+622548235007">(0254) 8235007</a>
-        <a class="text-link" href="https://wa.me/6287788902251" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#whatsapp"/></svg>0877-8890-2251</a>
-        <a class="text-link" href="mailto:info@unsera.ac.id"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#mail"/></svg>info@unsera.ac.id</a>
-      </div>
-      <nav aria-label="Tautan cepat footer">
-        <h3>Tautan Cepat</h3>
-        <a class="text-link" href="#beranda">Beranda</a>
-        <a class="text-link" href="#tautan-qa" data-qa-url="https://unsera.ac.id/fakultas-dan-prodi/">Program Studi</a>
-        <a class="text-link" href="#tautan-qa" data-qa-url="https://form.jotform.com/262082798783069" data-purpose="interest" data-placement="footer">Pendaftaran</a>
-        <a class="text-link" href="#tautan-qa" data-qa-url="https://form.jotform.com/262082798783069">Beasiswa</a>
-        <a class="text-link" href="blog/">Blog</a>
-      </nav>
-      <div>
-        <h3>Ikuti Kami</h3>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/people/Universitas-Serang-Raya/61560466115813/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://www.instagram.com/unseracampus" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.youtube.com/@unseratv7627" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-300 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Tentang Kami -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="inline-flex items-center bg-white rounded-2xl px-4 py-2.5 shadow-sm">
+            <img src="assets/images/gemini-logo.png" alt="Logo Universitas Serang Raya (UNSERA)" class="h-12 sm:h-14 w-auto max-w-[260px] object-contain" />
+          </div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold-400 pt-1">TENTANG KAMI</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Universitas Serang Raya berkomitmen menghadirkan pendidikan berkualitas untuk mencetak lulusan unggul, profesional, dan siap menghadapi dunia kerja.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-gold-200">
+            <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+            Terakreditasi BAIK SEKALI Oleh BAN-PT
+          </div>
         </div>
-        <p class="footer-accreditation">Terakreditasi <strong>Baik Sekali</strong> oleh BAN-PT.</p>
+
+        <!-- Kontak Kami -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold-400">Kontak Kami</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0 mt-1"></i>
+              <span>Jl. Raya Cilegon Km.5<br />Drangong, Kota Serang<br />Banten 42162</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <a href="tel:02548235007" class="hover:text-white transition-colors">(0254) 8235007</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <a href="https://wa.me/6287788902251" target="_blank" rel="noopener noreferrer" class="hover:text-white font-semibold transition-colors">0877-8890-2251</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <a href="mailto:info@unsera.ac.id" class="hover:text-white transition-colors">info@unsera.ac.id</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tautan Cepat -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold-400">Tautan Cepat</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-white transition-colors inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gold-400"></i>Beranda</a></li>
+            <li><a href="#program-studi" class="hover:text-white transition-colors inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gold-400"></i>Program Studi</a></li>
+            <li><a href="#pendaftaran" class="hover:text-white transition-colors inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gold-400"></i>Pendaftaran</a></li>
+            <li><a href="#beasiswa" id="footer-beasiswa-link" class="hover:text-white transition-colors inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gold-400"></i>Beasiswa</a></li>
+            <li><a href="#blog" class="hover:text-white transition-colors inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gold-400"></i>Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Media Sosial Resmi UNSERA -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold-400">Media Sosial UNSERA</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="https://www.instagram.com/unserajawara/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <div>
+                  <div class="text-white font-semibold text-xs">Instagram</div>
+                  <div class="text-slate-300 text-xs">@unserajawara</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@unsera.official" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <i data-lucide="music-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <div>
+                  <div class="text-white font-semibold text-xs">TikTok</div>
+                  <div class="text-slate-300 text-xs">@unsera.official</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@unseratv7627" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <i data-lucide="youtube" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <div>
+                  <div class="text-white font-semibold text-xs">YouTube</div>
+                  <div class="text-slate-300 text-xs">Unsera TV</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/search/top?q=Universitas%20Serang%20Raya" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <i data-lucide="facebook" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <div>
+                  <div class="text-white font-semibold text-xs">Facebook</div>
+                  <div class="text-slate-300 text-xs">Universitas Serang Raya</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>Copyright 2026 © Universitas Serang Raya. Semua hak dilindungi.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://daftarunsera.id/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Portal Resmi daftarunsera.id</a>
+        </div>
       </div>
     </div>
-    <div class="container footer-legal">© 2026 Universitas Serang Raya. Semua hak dilindungi.</div>
   </footer>
 
-  <nav class="mobile-bar" aria-label="Aksi cepat">
-    <a class="btn" href="#minat" data-placement="mobile-sticky"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/interface.svg#form"/></svg>Daftar &amp; ajukan voucher</a>
-  </nav>
-  <noscript>
-    <aside id="tautan-qa" class="qa-fallback container" tabindex="-1">
-      <h2>Tautan QA</h2>
-      <p>Form minat dan voucher: form.jotform.com/262082798783069</p>
-      <p>Portal PMB resmi: pmb.unsera.ac.id</p>
-      <p>Aktifkan JavaScript untuk memeriksa tujuan setiap tautan.</p>
-    </aside>
-  </noscript>
-  <dialog class="qa-dialog" aria-labelledby="qa-title" aria-describedby="qa-target">
-    <h2 id="qa-title">Tujuan tautan QA</h2>
-    <p>Tujuan berikut ditampilkan untuk pemeriksaan.</p>
-    <p id="qa-target"></p>
-    <button type="button" class="btn" autofocus>Tutup</button>
-  </dialog>
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/6287788902251"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Tim PMB UNSERA via WhatsApp"
+    class="btn-press fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-900/25"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">Tanya Tim PMB</span>
+  </a>
+
+  <!-- MODAL 2: Detail Program Studi -->
+  <div id="program-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/70 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="program-modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-navy-900 text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <span id="program-modal-fee" class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold-400"></span>
+          <h3 id="program-modal-title" class="text-lg sm:text-xl font-extrabold mt-0.5"></h3>
+        </div>
+        <button type="button" data-close-modal="program-modal" aria-label="Tutup modal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <p id="program-modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">Keunggulan &amp; Persyaratan Utama</div>
+          <ul id="program-modal-points" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" id="program-modal-cta" class="btn-press flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm cursor-pointer">
+            <i data-lucide="ticket" class="w-4 h-4 text-gold-400"></i>
+            <span>Klaim Voucher Program Ini</span>
+          </a>
+          <button type="button" data-close-modal="program-modal" class="btn-press px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Article Reader -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/70 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="bg-navy-900 text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span id="article-modal-date" class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold-400"></span>
+          <h3 id="article-modal-title" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug"></h3>
+        </div>
+        <button type="button" data-close-modal="article-modal" aria-label="Tutup artikel" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="article-modal-body" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a id="article-modal-url" href="https://daftarunsera.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-900">
+            <span>Baca selengkapnya di daftarunsera.id</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <a href="https://form.jotform.com/262082798783069" target="_blank" rel="noopener noreferrer" id="article-modal-voucher-btn" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-bold text-sm cursor-pointer">
+            <i data-lucide="ticket" class="w-4 h-4"></i>
+            <span>Klaim Voucher Rp2.500.000</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 right-5 z-50 bg-navy-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5">
+    <i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // Self-contained Bodymovin Lottie JSON animations (proper gr+tr groups for lottie-web)
+    const TR_DEFAULT = { ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } };
+
+    const LOTTIE_SPARKLE_BADGE = {
+      v: '5.7.4', fr: 30, ip: 0, op: 90, w: 100, h: 100, nm: 'VoucherSparkle', ddd: 0, assets: [],
+      layers: [
+        {
+          ddd: 0, ind: 1, ty: 4, nm: 'PulseRing', sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 0, s: [90] }, { t: 45, s: [25] }, { t: 90, s: [90] }] },
+            r: { a: 0, k: 0 }, p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [76, 76, 100] }, { t: 45, s: [104, 104, 100] }, { t: 90, s: [76, 76, 100] }] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'RingGrp',
+            it: [
+              { ty: 'el', p: { a: 0, k: [0, 0] }, s: { a: 0, k: [76, 76] } },
+              { ty: 'st', c: { a: 0, k: [0.95, 0.72, 0.19, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 5 }, lc: 2, lj: 2 },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 90, st: 0
+        },
+        {
+          ddd: 0, ind: 2, ty: 4, nm: 'RotatingStar', sr: 1,
+          ks: {
+            o: { a: 0, k: 100 },
+            r: { a: 1, k: [{ t: 0, s: [0] }, { t: 90, s: [360] }] },
+            p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [90, 90, 100] }, { t: 45, s: [108, 108, 100] }, { t: 90, s: [90, 90, 100] }] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'StarGrp',
+            it: [
+              { ty: 'sr', sy: 1, pt: { a: 0, k: 4 }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, ir: { a: 0, k: 11 }, is: { a: 0, k: 0 }, or: { a: 0, k: 27 }, os: { a: 0, k: 0 } },
+              { ty: 'fl', c: { a: 0, k: [0.95, 0.72, 0.19, 1] }, o: { a: 0, k: 100 } },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 90, st: 0
+        }
+      ]
+    };
+
+    const LOTTIE_CAMPUS_ORBIT = {
+      v: '5.7.4', fr: 30, ip: 0, op: 120, w: 100, h: 100, nm: 'CampusOrbit', ddd: 0, assets: [],
+      layers: [
+        {
+          ddd: 0, ind: 1, ty: 4, nm: 'OuterOrbit', sr: 1,
+          ks: {
+            o: { a: 0, k: 90 },
+            r: { a: 1, k: [{ t: 0, s: [0] }, { t: 120, s: [360] }] },
+            p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'OrbitGrp',
+            it: [
+              { ty: 'el', p: { a: 0, k: [0, 0] }, s: { a: 0, k: [74, 74] } },
+              { ty: 'st', c: { a: 0, k: [0.0, 0.58, 0.92, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 2, d: [{ n: 'd', v: { a: 0, k: 14 } }, { n: 'g', v: { a: 0, k: 10 } }] },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 120, st: 0
+        },
+        {
+          ddd: 0, ind: 2, ty: 4, nm: 'CorePulse', sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 0, s: [100] }, { t: 60, s: [65] }, { t: 120, s: [100] }] },
+            r: { a: 1, k: [{ t: 0, s: [0] }, { t: 120, s: [-180] }] },
+            p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [85, 85, 100] }, { t: 60, s: [110, 110, 100] }, { t: 120, s: [85, 85, 100] }] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'CoreGrp',
+            it: [
+              { ty: 'rc', p: { a: 0, k: [0, 0] }, s: { a: 0, k: [28, 28] }, r: { a: 0, k: 6 } },
+              { ty: 'fl', c: { a: 0, k: [0.95, 0.72, 0.19, 1] }, o: { a: 0, k: 100 } },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 120, st: 0
+        }
+      ]
+    };
+
+    const LOTTIE_SUCCESS_BURST = {
+      v: '5.7.4', fr: 30, ip: 0, op: 60, w: 100, h: 100, nm: 'SuccessBurst', ddd: 0, assets: [],
+      layers: [
+        {
+          ddd: 0, ind: 1, ty: 4, nm: 'CircleFill', sr: 1,
+          ks: {
+            o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [0, 0, 100] }, { t: 18, s: [108, 108, 100] }, { t: 28, s: [100, 100, 100] }] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'CircleGrp',
+            it: [
+              { ty: 'el', p: { a: 0, k: [0, 0] }, s: { a: 0, k: [80, 80] } },
+              { ty: 'fl', c: { a: 0, k: [0.06, 0.73, 0.51, 1] }, o: { a: 0, k: 100 } },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 60, st: 0
+        },
+        {
+          ddd: 0, ind: 2, ty: 4, nm: 'Checkmark', sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 12, s: [0] }, { t: 22, s: [100] }] },
+            r: { a: 0, k: 0 }, p: { a: 0, k: [50, 50, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 12, s: [60, 60, 100] }, { t: 26, s: [105, 105, 100] }, { t: 34, s: [100, 100, 100] }] }
+          },
+          shapes: [{
+            ty: 'gr', nm: 'CheckGrp',
+            it: [
+              { ty: 'sh', ks: { a: 0, k: { i: [[0, 0], [0, 0], [0, 0]], o: [[0, 0], [0, 0], [0, 0]], v: [[-17, 1], [-5, 13], [19, -12]], c: false } } },
+              { ty: 'st', c: { a: 0, k: [1, 1, 1, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 7 }, lc: 2, lj: 2 },
+              TR_DEFAULT
+            ]
+          }],
+          ip: 0, op: 60, st: 0
+        }
+      ]
+    };
+
+    // Grounded Program Details
+    const PROGRAMS = {
+      s1: {
+        name: 'Program Sarjana (S1)',
+        fee: 'Biaya Pendaftaran: Rp250.000',
+        desc: 'Beragam program studi terakreditasi dengan kurikulum yang relevan dan siap menghadapi kebutuhan dunia kerja.',
+        points: [
+          'Terakreditasi “BAIK SEKALI” oleh BAN-PT dengan dosen profesional & berpengalaman.',
+          'Tersedia metode Blended Learning (Offline & Online) serta pilihan LULUS tanpa Skripsi.',
+          'Persyaratan utama: scan KTP, ijazah atau SKL, pas foto terbaru, dan pengisian formulir di Portal PMB.',
+          'Kesempatan klaim Voucher Potongan Biaya Kuliah Rp2.500.000 bagi pendaftar baru.'
+        ]
+      },
+      s2: {
+        name: 'Program Magister (S2)',
+        fee: 'Biaya Pendaftaran: Rp500.000',
+        desc: 'Tingkatkan kompetensi, perluas jaringan profesional, dan percepat jenjang karier bersama program Magister UNSERA.',
+        points: [
+          'Dirancang untuk pengembangan kompetensi profesional dan perluasan jejaring karier.',
+          'Jadwal kuliah fleksibel dengan dukungan fasilitas modern dan Blended Learning.',
+          'Persyaratan utama: scan KTP, ijazah jenjang sebelumnya, pas foto terbaru, serta dokumen pendukung Pascasarjana.',
+          'Pendaftaran dilakukan secara online melalui Portal PMB UNSERA.'
+        ]
+      },
+      rpl: {
+        name: 'Program RPL',
+        fee: 'Biaya Pendaftaran: Rp500.000',
+        desc: 'Kuliah fleksibel bagi para profesional. Pengalaman kerja Anda dapat diakui sebagai bagian dari proses pembelajaran.',
+        points: [
+          'Memberikan pengakuan atas pengalaman kerja atau pembelajaran sebelumnya melalui proses asesmen sesuai ketentuan.',
+          'Jadwal perkuliahan fleksibel (termasuk Kelas Karyawan) bagi mahasiswa yang sedang bekerja.',
+          'Persyaratan: scan KTP, ijazah/SKL, pas foto terbaru, dan dokumen pendukung jalur RPL.',
+          'Informasi detail program studi & mekanisme asesmen dapat dikonsultasikan langsung dengan Tim PMB UNSERA.'
+        ]
+      }
+    };
+
+    // Grounded Articles from https://daftarunsera.id/
+    const ARTICLES = [
+      {
+        id: 'jurusan-2026',
+        day: '30',
+        month: 'Jul',
+        comments: null,
+        title: 'Daftar Jurusan Universitas Serang Raya (UNSERA) 2026: Akreditasi, Prospek Kerja, dan Biaya',
+        excerpt: 'Melanjutkan pendidikan di Universitas Serang Raya (UNSERA) kini semakin mudah berkat sistem Penerimaan Mahasiswa Baru [...]',
+        url: 'https://daftarunsera.id/daftar-jurusan-universitas-serang-raya-unsera-2026-akreditasi-prospek-kerja-dan-biaya/',
+        paragraphs: [
+          'Melanjutkan pendidikan di Universitas Serang Raya (UNSERA) kini semakin mudah berkat sistem Penerimaan Mahasiswa Baru (PMB) 2026 yang dapat dilakukan secara online.',
+          'Tersedia beragam pilihan program studi mulai dari jenjang Diploma, Sarjana (S1), Program RPL, hingga Pascasarjana (S2) yang terakreditasi dan dirancang relevan dengan kebutuhan dunia kerja.',
+          'Bagi calon mahasiswa yang mendaftar melalui daftarunsera.id, tersedia kesempatan memperoleh Voucher Potongan Biaya Kuliah hingga Rp2.500.000 sesuai syarat dan ketentuan yang berlaku.'
+        ]
+      },
+      {
+        id: 'cara-daftar-2026',
+        day: '30',
+        month: 'Jul',
+        comments: null,
+        title: 'Cara Daftar Kuliah di Universitas Serang Raya (UNSERA): Panduan Lengkap PMB 2026',
+        excerpt: 'Melanjutkan pendidikan di Universitas Serang Raya (UNSERA) kini semakin mudah berkat sistem Penerimaan Mahasiswa Baru [...]',
+        url: 'https://daftarunsera.id/',
+        paragraphs: [
+          'Langkah pertama dalam cara daftar kuliah di Universitas Serang Raya adalah mengakses portal resmi PMB atau halaman pendaftaran yang telah disediakan, lalu membuat akun menggunakan nama lengkap, alamat email aktif, dan kata sandi.',
+          'Setelah akun dibuat, login untuk melengkapi biodata, memilih program studi, dan mengunggah dokumen persyaratan seperti pas foto, identitas diri (KTP), serta ijazah atau Surat Keterangan Lulus (SKL).',
+          'Tahap berikutnya adalah membayar biaya pendaftaran sesuai jenjang (S1 Rp250.000, S2 Rp500.000, RPL Rp500.000), mengunggah bukti transfer melalui portal PMB, lalu mencetak kartu ujian dan formulir yang diperlukan.'
+        ]
+      },
+      {
+        id: 'biaya-kuliah-2026',
+        day: '30',
+        month: 'Jul',
+        comments: null,
+        title: 'Biaya Kuliah Universitas Serang Raya (UNSERA) 2026 Terbaru Semua Fakultas',
+        excerpt: 'Memilih perguruan tinggi tidak hanya mempertimbangkan program studi, tetapi juga biaya kuliah Universitas Serang Raya [...]',
+        url: 'https://daftarunsera.id/biaya-kuliah-universitas-serang-raya-unsera-2026-terbaru-semua-fakultas/',
+        paragraphs: [
+          'Memilih perguruan tinggi tidak hanya mempertimbangkan program studi, tetapi juga biaya kuliah dan fleksibilitas skema pembayarannya.',
+          'UNSERA menyediakan sistem pembayaran biaya kuliah yang fleksibel pada setiap semester untuk memudahkan mahasiswa dalam menyelesaikan kewajiban akademiknya.',
+          'Mendaftar lebih awal melalui daftarunsera.id memberikan peluang lebih besar untuk mengklaim promo Voucher Pendidikan Rp2.500.000 sekaligus mengamankan kuota pada program studi yang diinginkan.'
+        ]
+      },
+      {
+        id: 'pmb-2026',
+        day: '30',
+        month: 'Jul',
+        comments: null,
+        title: 'PMB UNSERA 2026: Jadwal, Syarat Pendaftaran, Biaya Kuliah, dan Cara Daftar',
+        excerpt: 'Penerimaan Mahasiswa Baru atau PMB UNSERA 2026 telah dibuka bagi calon mahasiswa yang ingin melanjutkan [...]',
+        url: 'https://daftarunsera.id/pmb-unsera-2026-jadwal-syarat-pendaftaran-biaya-kuliah-dan-cara-daftar/',
+        paragraphs: [
+          'Penerimaan Mahasiswa Baru atau PMB UNSERA 2026 telah dibuka dan dilaksanakan dalam beberapa gelombang hingga kuota pada masing-masing gelombang terpenuhi.',
+          'Calon mahasiswa cukup menyiapkan KTP, Ijazah/SKL, dan pas foto terbaru, lalu mendaftar secara online melalui Portal PMB UNSERA.',
+          'Bagi calon mahasiswa yang mendaftar melalui daftarunsera.id, tersedia kesempatan untuk mengklaim Voucher Potongan Biaya Kuliah sebesar Rp2.500.000 yang informasinya dikirimkan melalui email terdaftar.'
+        ]
+      },
+      {
+        id: 'voucher-2500000',
+        day: '21',
+        month: 'Jul',
+        comments: '1 Comment',
+        title: 'Voucher Potongan Biaya Kuliah UNSERA Rp2.500.000: Cara Klaim dan Syarat Lengkap',
+        excerpt: 'Bagi calon mahasiswa yang ingin melanjutkan pendidikan di Universitas Serang Raya (UNSERA), kini tersedia Voucher [...]',
+        url: 'https://daftarunsera.id/voucher-potongan-biaya-kuliah-unsera-rp2-500-000-cara-klaim-dan-syarat-lengkap/',
+        paragraphs: [
+          'Untuk mendapatkan Voucher Potongan Biaya Kuliah UNSERA Rp2.500.000, calon mahasiswa cukup mengisi formulir pendaftaran melalui website daftarunsera.id dengan data yang benar dan lengkap.',
+          'Setelah formulir berhasil dikirim, sistem akan mengirimkan informasi klaim voucher melalui email aktif yang telah didaftarkan. Voucher dapat digunakan setelah calon mahasiswa menyelesaikan registrasi awal sesuai jadwal yang berlaku.',
+          'Syarat & Ketentuan: Voucher hanya berlaku untuk pendaftar baru pada periode promosi, tidak dapat diuangkan, tidak dapat dipindahtangankan, serta kuota terbatas.'
+        ]
+      }
+    ];
+
+    // 1. Initialize Vanta.js 3D Network Background
+    let vantaEffect = null;
+    function initVantaHero() {
+      const el = document.getElementById('vanta-hero-bg');
+      if (!el || !window.VANTA || !window.VANTA.NET) return;
+      try {
+        vantaEffect = window.VANTA.NET({
+          el: '#vanta-hero-bg',
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.0,
+          minWidth: 200.0,
+          scale: 1.0,
+          scaleMobile: 1.0,
+          color: 0xf2b830,
+          backgroundColor: 0x002d5a,
+          points: 9.0,
+          maxDistance: 21.0,
+          spacing: 18.0
+        });
+      } catch (e) {
+        // Fallback gracefully to CSS .hero-mesh gradient if WebGL is unavailable
+      }
+    }
+
+    // 2. Initialize Rough Notation Annotations
+    function initRoughNotation() {
+      if (!window.RoughNotation || !window.RoughNotation.annotate) return;
+      const { annotate, annotationGroup } = window.RoughNotation;
+
+      const heroBrand = document.getElementById('rn-hero-brand');
+      const heroVoucher = document.getElementById('rn-hero-voucher');
+      if (heroBrand && heroVoucher) {
+        const a1 = annotate(heroBrand, { type: 'underline', color: '#f2b830', strokeWidth: 3, padding: 3, animationDuration: 700 });
+        const a2 = annotate(heroVoucher, { type: 'box', color: '#fbdd8c', strokeWidth: 2, padding: 4, animationDuration: 600 });
+        setTimeout(() => annotationGroup([a1, a2]).show(), 450);
+      }
+
+      const scrollTargets = [
+        { id: 'rn-kenapa', opts: { type: 'underline', color: '#f2b830', strokeWidth: 3, padding: 3, animationDuration: 650 } },
+        { id: 'rn-baik-sekali', opts: { type: 'highlight', color: 'rgba(251, 221, 140, 0.55)', padding: 2, animationDuration: 600 } },
+        { id: 'rn-countdown-voucher', opts: { type: 'box', color: '#f2b830', strokeWidth: 2, padding: 4, animationDuration: 650 } }
+      ];
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !entry.target.dataset.annotated) {
+              entry.target.dataset.annotated = '1';
+              const cfg = scrollTargets.find((t) => t.id === entry.target.id);
+              if (cfg) annotate(entry.target, cfg.opts).show();
+            }
+          });
+        }, { threshold: 0.45 });
+
+        scrollTargets.forEach((t) => {
+          const el = document.getElementById(t.id);
+          if (el) io.observe(el);
+        });
+      }
+    }
+
+    // 3. Initialize Lottie Vector Illustrations
+    let successLottieAnim = null;
+    function initLottieAnimations() {
+      if (!window.lottie || !window.lottie.loadAnimation) return;
+      const voucherContainer = document.getElementById('lottie-voucher');
+      if (voucherContainer) {
+        voucherContainer.innerHTML = '';
+        window.lottie.loadAnimation({
+          container: voucherContainer,
+          renderer: 'svg',
+          loop: true,
+          autoplay: true,
+          animationData: LOTTIE_SPARKLE_BADGE
+        });
+      }
+      const campusContainer = document.getElementById('lottie-campus');
+      if (campusContainer) {
+        window.lottie.loadAnimation({
+          container: campusContainer,
+          renderer: 'svg',
+          loop: true,
+          autoplay: true,
+          animationData: LOTTIE_CAMPUS_ORBIT
+        });
+      }
+    }
+
+    function playSuccessLottie() {
+      const container = document.getElementById('lottie-success');
+      if (!container || !window.lottie) return;
+      if (successLottieAnim) {
+        successLottieAnim.destroy();
+        successLottieAnim = null;
+      }
+      container.innerHTML = '';
+      successLottieAnim = window.lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        animationData: LOTTIE_SUCCESS_BURST
+      });
+    }
+
+    // 4. Animation Move: Button Press Ripple
+    function initButtonPressEffects() {
+      document.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.btn-press');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple-circle';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    }
+
+    // 5. Animation Move: Sliding Tab Indicator for Program Studi
+    function initProgramTabs() {
+      const tablist = document.getElementById('program-tablist');
+      const indicator = document.getElementById('program-tab-indicator');
+      const tabs = Array.from(document.querySelectorAll('.program-tab'));
+      const cards = Array.from(document.querySelectorAll('[data-program-card]'));
+      const grid = document.getElementById('program-cards-grid');
+      if (!tablist || !indicator || !tabs.length) return;
+
+      function positionIndicator(activeTab) {
+        indicator.style.width = activeTab.offsetWidth + 'px';
+        indicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      }
+
+      function selectTab(activeTab) {
+        const filter = activeTab.getAttribute('data-tab-filter');
+        tabs.forEach((tab) => {
+          const isSelected = tab === activeTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.classList.toggle('text-white', isSelected);
+          tab.classList.toggle('text-slate-600', !isSelected);
+        });
+        positionIndicator(activeTab);
+
+        if (grid) {
+          grid.classList.toggle('md:grid-cols-3', filter === 'all');
+          grid.classList.toggle('md:grid-cols-1', filter !== 'all');
+          grid.classList.toggle('max-w-xl', filter !== 'all');
+          grid.classList.toggle('mx-auto', filter !== 'all');
+        }
+
+        cards.forEach((card) => {
+          const type = card.getAttribute('data-program-card');
+          const visible = filter === 'all' || type === filter;
+          card.classList.toggle('hidden', !visible);
+          if (visible) {
+            card.classList.remove('card-enter');
+            void card.offsetWidth;
+            card.classList.add('card-enter');
+          }
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectTab(tab));
+      });
+
+      positionIndicator(tabs[0]);
+      window.addEventListener('resize', () => {
+        const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+        positionIndicator(current);
+      });
+    }
+
+    // 6. Animation Move: Number Counter (easeOutExpo on scroll)
+    function animateCounter(el) {
+      const target = Number(el.getAttribute('data-target') || 0);
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const format = el.getAttribute('data-format') || 'plain';
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function formatValue(val) {
+        if (format === 'id') {
+          return prefix + Math.round(val).toLocaleString('id-ID') + suffix;
+        }
+        return prefix + Math.round(val) + suffix;
+      }
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        el.textContent = formatValue(target * eased);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = formatValue(target);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initNumberCounters() {
+      const counters = document.querySelectorAll('.counter-value');
+      if (!counters.length) return;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !entry.target.dataset.counted) {
+              entry.target.dataset.counted = '1';
+              animateCounter(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        counters.forEach((el) => io.observe(el));
+      } else {
+        counters.forEach(animateCounter);
+      }
+    }
+
+    // 7. Smooth Gen-Z Scroll Reveal
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('main > section:not(#home)');
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+      sections.forEach((sec) => sec.classList.add('reveal-section', 'reveal-pending'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      sections.forEach((sec) => io.observe(sec));
+    }
+
+    // 8. Interactive Three.js 3D Kampus UNSERA Scene (Grounded Real Facilities)
+    let campusRafId = null;
+    function initThreeCampus() {
+      const wrap = document.getElementById('three-campus-wrap');
+      const canvas = document.getElementById('three-campus-canvas');
+      if (!wrap || !canvas || !window.THREE) return;
+      const THREE = window.THREE;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        return;
+      }
+
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.14;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x00264a, 0.013);
+
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 160);
+      camera.position.set(16.5, 11.5, 18.0);
+
+      const hemiLight = new THREE.HemisphereLight(0xdbeeff, 0x0f2942, 0.98);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff8eb, 1.38);
+      sunLight.position.set(18, 26, 15);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.camera.near = 2;
+      sunLight.shadow.camera.far = 70;
+      const d = 16;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      const rimLight = new THREE.PointLight(0xf2b830, 0.78, 45);
+      rimLight.position.set(-12, 10, -10);
+      scene.add(rimLight);
+
+      const campus = new THREE.Group();
+      scene.add(campus);
+
+      function makeMesh(geo, mat, cast = true, receive = true) {
+        const m = new THREE.Mesh(geo, mat);
+        m.castShadow = cast;
+        m.receiveShadow = receive;
+        return m;
+      }
+
+      // Diorama Base & Green Campus Lawn
+      const base = makeMesh(
+        new THREE.CylinderGeometry(13.2, 13.8, 0.85, 64),
+        new THREE.MeshStandardMaterial({ color: 0x082342, roughness: 0.7, metalness: 0.2 }),
+        false, true
+      );
+      base.position.y = -0.42;
+      campus.add(base);
+
+      const lawn = makeMesh(
+        new THREE.CylinderGeometry(12.6, 12.6, 0.12, 64),
+        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.92 }),
+        false, true
+      );
+      lawn.position.y = 0.04;
+      campus.add(lawn);
+
+      const plaza = makeMesh(
+        new THREE.BoxGeometry(16.8, 0.16, 9.2),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 }),
+        false, true
+      );
+      plaza.position.set(0, 0.08, -1.2);
+      campus.add(plaza);
+
+      // Materials
+      const blueGlassMat = new THREE.MeshStandardMaterial({ color: 0x0066b3, roughness: 0.18, metalness: 0.55 });
+      const windowMat = new THREE.MeshStandardMaterial({
+        color: 0xbae6fd,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.35,
+        roughness: 0.12,
+        metalness: 0.75
+      });
+      const whiteConcreteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.48 });
+      const goldTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xf2b830,
+        roughness: 0.3,
+        metalness: 0.6,
+        emissive: 0x5c3c00,
+        emissiveIntensity: 0.22
+      });
+
+      // ZONE 1: Gedung A (6 Lantai + 2 Lift + Eightmart Lt.1 + Perpustakaan & BI Corner + UCC)
+      const gedungA = new THREE.Group();
+      gedungA.position.set(-1.2, 0.16, -2.6);
+
+      const towerA = makeMesh(new THREE.BoxGeometry(6.6, 6.2, 3.3), blueGlassMat);
+      towerA.position.y = 3.1;
+      gedungA.add(towerA);
+
+      for (let i = -3; i <= 3; i++) {
+        const fin = makeMesh(new THREE.BoxGeometry(0.13, 6.3, 3.45), whiteConcreteMat);
+        fin.position.set(i * 1.05, 3.15, 0);
+        gedungA.add(fin);
+      }
+      // 6 Floor window bands
+      for (let f = 0; f < 6; f++) {
+        const band = makeMesh(new THREE.BoxGeometry(6.48, 0.56, 3.38), windowMat, false, true);
+        band.position.y = 0.78 + f * 0.94;
+        gedungA.add(band);
+      }
+      // Eightmart Storefront Glow at Ground Floor (Lantai 1 Gedung A)
+      const eightmart = makeMesh(
+        new THREE.BoxGeometry(2.1, 0.78, 0.35),
+        new THREE.MeshStandardMaterial({ color: 0xf2b830, emissive: 0xf2b830, emissiveIntensity: 0.45, roughness: 0.3 })
+      );
+      eightmart.position.set(-2.0, 0.46, 1.62);
+      gedungA.add(eightmart);
+
+      // Gold Crown & Rooftop UCC (Unsera Command Center) Glass Deck
+      const crownA = makeMesh(new THREE.BoxGeometry(7.0, 0.24, 3.65), goldTrimMat);
+      crownA.position.y = 6.32;
+      gedungA.add(crownA);
+      const uccDeck = makeMesh(new THREE.BoxGeometry(3.4, 0.85, 1.9), windowMat);
+      uccDeck.position.set(0, 6.85, -0.2);
+      gedungA.add(uccDeck);
+
+      const canopyA = makeMesh(new THREE.BoxGeometry(2.6, 0.14, 1.45), goldTrimMat);
+      canopyA.position.set(0.6, 1.15, 2.15);
+      gedungA.add(canopyA);
+      campus.add(gedungA);
+
+      // ZONE 2: Rachmatoellah Convention Hall (RCH) — 2 Lantai Modern Eropa, Kapasitas 1.400 Orang
+      const rchGroup = new THREE.Group();
+      rchGroup.position.set(5.4, 0.16, -2.0);
+
+      const rchBody = makeMesh(new THREE.BoxGeometry(4.6, 3.1, 4.8), whiteConcreteMat);
+      rchBody.position.y = 1.55;
+      rchGroup.add(rchBody);
+
+      const rchGlass = makeMesh(new THREE.BoxGeometry(4.68, 1.85, 3.2), windowMat, false, true);
+      rchGlass.position.y = 1.6;
+      rchGroup.add(rchGlass);
+
+      // European-style stepped grand entrance & dome skylight
+      const rchRoof = makeMesh(new THREE.BoxGeometry(5.0, 0.24, 5.2), goldTrimMat);
+      rchRoof.position.y = 3.22;
+      rchGroup.add(rchRoof);
+      const rchDome = makeMesh(new THREE.CylinderGeometry(1.2, 1.55, 0.6, 28), windowMat);
+      rchDome.position.set(0, 3.62, 0);
+      rchGroup.add(rchDome);
+      const rchPortico = makeMesh(new THREE.BoxGeometry(2.6, 0.2, 1.2), goldTrimMat);
+      rchPortico.position.set(0, 1.35, 2.75);
+      rchGroup.add(rchPortico);
+      campus.add(rchGroup);
+
+      // ZONE 3: Gedung C — Pusat Laboratorium (Komputer, Komunikasi, Hukum/Moot Court, Teknik Industri, Kimia, Sipil)
+      const labGroup = new THREE.Group();
+      labGroup.position.set(-7.1, 0.16, -1.8);
+
+      const labBody = makeMesh(new THREE.BoxGeometry(3.8, 3.6, 4.4), whiteConcreteMat);
+      labBody.position.y = 1.8;
+      labGroup.add(labBody);
+
+      for (let f = 0; f < 3; f++) {
+        const labWin = makeMesh(new THREE.BoxGeometry(3.88, 0.62, 3.6), windowMat, false, true);
+        labWin.position.y = 0.85 + f * 1.05;
+        labGroup.add(labWin);
+      }
+      const labRoof = makeMesh(new THREE.BoxGeometry(4.1, 0.22, 4.7), blueGlassMat);
+      labRoof.position.y = 3.71;
+      labGroup.add(labRoof);
+      const labAccent = makeMesh(new THREE.BoxGeometry(4.15, 0.12, 4.75), goldTrimMat);
+      labAccent.position.y = 3.88;
+      labGroup.add(labAccent);
+      campus.add(labGroup);
+
+      // ZONE 4: Lapangan Futsal + Lasera Food Court
+      const futsalGroup = new THREE.Group();
+      futsalGroup.position.set(-5.8, 0.14, 4.2);
+
+      // Futsal Court Turf
+      const turf = makeMesh(
+        new THREE.BoxGeometry(5.2, 0.14, 3.4),
+        new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.85 }),
+        false, true
+      );
+      futsalGroup.add(turf);
+
+      // White Pitch Markings & Center Circle
+      const pitchLineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const midLine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 3.1), pitchLineMat);
+      midLine.position.y = 0.08;
+      futsalGroup.add(midLine);
+      const centerRing = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.51, 24), pitchLineMat);
+      centerRing.rotation.x = -Math.PI / 2;
+      centerRing.position.y = 0.09;
+      futsalGroup.add(centerRing);
+
+      // Miniature Futsal Goals
+      [-2.35, 2.35].forEach((gx) => {
+        const goal = makeMesh(
+          new THREE.BoxGeometry(0.32, 0.45, 1.05),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, wireframe: true })
+        );
+        goal.position.set(gx, 0.3, 0);
+        futsalGroup.add(goal);
+      });
+
+      // Lasera Food Court Cozy Pavilion right next to Futsal & Building B
+      const lasera = makeMesh(
+        new THREE.BoxGeometry(2.8, 1.15, 1.6),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65 })
+      );
+      lasera.position.set(-0.6, 0.65, -2.5);
+      futsalGroup.add(lasera);
+      const laseraRoof = makeMesh(new THREE.BoxGeometry(3.15, 0.16, 1.95), goldTrimMat);
+      laseraRoof.position.set(-0.6, 1.3, -2.5);
+      futsalGroup.add(laseraRoof);
+      campus.add(futsalGroup);
+
+      // ZONE 5: Parkiran Mobil & Motor Luas (Asphalt, Bay Lines, Shade Canopy & Parked Cars)
+      const parkGroup = new THREE.Group();
+      parkGroup.position.set(3.2, 0.14, 4.6);
+
+      const asphalt = makeMesh(
+        new THREE.BoxGeometry(10.2, 0.14, 4.6),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.92 }),
+        false, true
+      );
+      parkGroup.add(asphalt);
+
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      for (let i = -4; i <= 4; i++) {
+        const line = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.02, 1.48), lineMat);
+        line.position.set(i * 1.08, 0.08, -1.32);
+        parkGroup.add(line);
+      }
+      for (let i = -3; i <= 3; i++) {
+        const dash = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.02, 0.07), new THREE.MeshBasicMaterial({ color: 0xf2b830 }));
+        dash.position.set(i * 1.3, 0.08, 0.3);
+        parkGroup.add(dash);
+      }
+
+      const shadeRoof = makeMesh(
+        new THREE.BoxGeometry(5.2, 0.1, 1.75),
+        new THREE.MeshStandardMaterial({ color: 0x004c85, roughness: 0.35, metalness: 0.45 })
+      );
+      shadeRoof.position.set(-1.8, 1.25, -1.32);
+      shadeRoof.rotation.x = 0.08;
+      parkGroup.add(shadeRoof);
+      [-4.2, -1.8, 0.6].forEach((cx) => {
+        const post = makeMesh(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 8), whiteConcreteMat);
+        post.position.set(cx, 0.62, -2.0);
+        parkGroup.add(post);
+      });
+
+      function createCar(colorHex) {
+        const car = new THREE.Group();
+        const body = makeMesh(
+          new THREE.BoxGeometry(0.66, 0.25, 1.18),
+          new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.4 })
+        );
+        body.position.y = 0.22;
+        const cabin = makeMesh(
+          new THREE.BoxGeometry(0.54, 0.21, 0.64),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.7 })
+        );
+        cabin.position.set(0, 0.41, -0.04);
+        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.9 });
+        [[-0.32, 0.34], [0.32, 0.34], [-0.32, -0.34], [0.32, -0.34]].forEach(([wx, wz]) => {
+          const w = makeMesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 12), wheelMat);
+          w.rotation.z = Math.PI / 2;
+          w.position.set(wx, 0.11, wz);
+          car.add(w);
+        });
+        car.add(body, cabin);
+        return car;
+      }
+
+      [
+        { x: -3.8, z: -1.32, color: 0xf8fafc },
+        { x: -2.72, z: -1.32, color: 0x94a3b8 },
+        { x: -0.56, z: -1.32, color: 0x0077c8 },
+        { x: 0.52, z: -1.32, color: 0xf2b830 },
+        { x: 2.68, z: -1.32, color: 0xe2e8f0 },
+        { x: 3.76, z: -1.32, color: 0xef4444 },
+        { x: -2.4, z: 1.5, color: 0xf8fafc },
+        { x: 0.2, z: 1.5, color: 0x38bdf8 },
+        { x: 2.8, z: 1.5, color: 0xcbd5e1 }
+      ].forEach((c) => {
+        const car = createCar(c.color);
+        car.position.set(c.x, 0.07, c.z);
+        parkGroup.add(car);
+      });
+      campus.add(parkGroup);
+
+      // Tropical Trees & Night Street Lamps
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
+      const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.75 });
+      const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
+      [[-10.2, -2.5], [-9.4, 2.2], [-8.8, 6.2], [-4.5, -7.2], [2.4, -7.4], [9.4, -4.2], [10.0, 1.2], [9.2, 5.8]].forEach(([tx, tz]) => {
+        const tree = new THREE.Group();
+        const trunk = makeMesh(new THREE.CylinderGeometry(0.11, 0.16, 1.15, 10), trunkMat);
+        trunk.position.y = 0.58;
+        const c1 = makeMesh(new THREE.SphereGeometry(0.68, 12, 10), leafMat1);
+        c1.position.y = 1.45;
+        const c2 = makeMesh(new THREE.SphereGeometry(0.5, 12, 10), leafMat2);
+        c2.position.set(0.28, 1.85, 0.15);
+        tree.add(trunk, c1, c2);
+        tree.position.set(tx, 0.08, tz);
+        campus.add(tree);
+      });
+
+      const lampBulbMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf2b830, emissiveIntensity: 0.4 });
+      [[-2.2, 1.6], [2.2, 1.6], [-2.0, 7.2], [8.2, 7.0]].forEach(([lx, lz]) => {
+        const pole = makeMesh(new THREE.CylinderGeometry(0.05, 0.07, 2.0, 8), whiteConcreteMat);
+        pole.position.set(lx, 1.08, lz);
+        const bulb = makeMesh(new THREE.SphereGeometry(0.14, 12, 12), lampBulbMat, false, false);
+        bulb.position.set(lx, 2.12, lz);
+        campus.add(pole, bulb);
+      });
+
+      // Glowing Floating Beacons Above Each Real Facility Zone
+      const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf2b830, transparent: true, opacity: 0.85 });
+      const beacons = [
+        { key: 'gedung-a', pos: [-1.2, 8.1, -2.6] },
+        { key: 'rch', pos: [5.4, 4.9, -2.0] },
+        { key: 'lab', pos: [-7.1, 4.9, -1.8] },
+        { key: 'futsal', pos: [-5.8, 2.5, 4.2] },
+        { key: 'parkir', pos: [3.2, 2.7, 4.6] }
+      ].map((b) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.06, 12, 32), beaconMat.clone());
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(b.pos[0], b.pos[1], b.pos[2]);
+        ring.userData.baseY = b.pos[1];
+        campus.add(ring);
+        return { key: b.key, mesh: ring };
+      });
+
+      // Ambient Digital Campus Particles (Free Wi-Fi / Blended Learning)
+      const pGeo = new THREE.BufferGeometry();
+      const pCount = 65;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        const a = (i / pCount) * Math.PI * 2;
+        const r = 8.2 + (i % 5) * 1.1;
+        pPos[i * 3] = Math.cos(a) * r;
+        pPos[i * 3 + 1] = 2.0 + (i % 6) * 1.0;
+        pPos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const particles = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ color: 0xfbdd8c, size: 0.16, transparent: true, opacity: 0.72 })
+      );
+      campus.add(particles);
+
+      // 100% Grounded UNSERA Campus Zones from unsera.ac.id
+      const ZONES = {
+        aerial: {
+          badge: 'Tampilan Udara · Kampus UNSERA',
+          title: 'Kampus Modern & Lengkap di Kota Serang',
+          desc: 'Menghadirkan Gedung A (6 Lantai + 2 Lift & Eightmart), Rachmatoellah Convention Hall berkapasitas 1.400 orang, Gedung C Pusat Laboratorium, Lapangan Futsal, Lasera Food Court, Free Wi-Fi, dan parkir mobil luas.',
+          chips: ['21 Program Studi', 'Free Wi-Fi Kampus', 'Parkir Mobil Luas'],
+          cam: new THREE.Vector3(16.5, 11.5, 18.0),
+          look: new THREE.Vector3(0, 1.8, 0.4),
+          rotY: -0.32
+        },
+        'gedung-a': {
+          badge: 'Gedung A · 6 Lantai & 2 Lift',
+          title: 'Ruang Kelas Modern, Perpustakaan, UCC & Eightmart',
+          desc: 'Gedung 6 lantai dilengkapi 2 lift, ruang kelas ber-AC & proyektor, Unsera Command Center (UCC) untuk seminar internasional online, Perpustakaan + BI Corner, serta Minimarket Eightmart di Lantai 1.',
+          chips: ['2 Lift (Lt. G–6)', 'UCC Command Center', 'Perpustakaan & BI Corner', 'Eightmart Lt. 1'],
+          cam: new THREE.Vector3(-1.5, 7.6, 9.8),
+          look: new THREE.Vector3(-1.2, 3.2, -2.4),
+          rotY: 0.08
+        },
+        rch: {
+          badge: 'Rachmatoellah Convention Hall (RCH)',
+          title: 'Gedung Pertemuan 2 Lantai Kapasitas 1.400 Orang',
+          desc: 'Mengusung arsitektur modern bergaya Eropa dengan tangga mewah ikonik untuk wisuda, seminar, dan workshop. Dilengkapi sistem audio visual canggih, ruang rapat nyaman, serta area parkir luas.',
+          chips: ['Kapasitas 1.400 Orang', 'Audio Visual Canggih', 'Ruang Rapat & Wisuda'],
+          cam: new THREE.Vector3(12.2, 6.2, 7.8),
+          look: new THREE.Vector3(5.2, 2.0, -1.8),
+          rotY: -0.15
+        },
+        lab: {
+          badge: 'Gedung C · Pusat Laboratorium Lengkap',
+          title: 'Laboratorium Praktikum & Riset Modern',
+          desc: 'Mendukung praktik nyata melalui Lab Komputer (cozy + bean bag), Lab Komunikasi & Penyiaran, Lab Hukum (Moot Court), Lab Teknik Industri (Manufaktur, Ergonomi, Simulasi, Fisika), Lab Kimia (APD lengkap), & Lab Sipil.',
+          chips: ['Lab Komputer & Komunikasi', 'Moot Court Hukum', 'Lab Teknik Industri, Kimia & Sipil'],
+          cam: new THREE.Vector3(-13.8, 6.2, 6.8),
+          look: new THREE.Vector3(-7.0, 2.0, -1.8),
+          rotY: 0.25
+        },
+        futsal: {
+          badge: 'Zona Mahasiswa · Olahraga & Kuliner',
+          title: 'Lapangan Futsal & Lasera Food Court',
+          desc: 'Lapangan Futsal untuk menyalurkan bakat olahraga & turnamen antar-fakultas, berdampingan dengan Lasera Food Court (kantin serba ada favorit mahasiswa) serta jangkauan Free Wi-Fi berkecepatan tinggi.',
+          chips: ['Lapangan Futsal', 'Lasera Food Court', 'Free Wi-Fi Kecepatan Tinggi'],
+          cam: new THREE.Vector3(-11.2, 5.8, 11.4),
+          look: new THREE.Vector3(-5.8, 0.8, 3.6),
+          rotY: 0.16
+        },
+        parkir: {
+          badge: 'Zona Akses · Parkiran Mobil Luas',
+          title: 'Area Parkir Mobil & Motor Luas di Lokasi Strategis',
+          desc: 'Berlokasi strategis di Jl. Raya Cilegon Km.5, Taman Drangong, Kota Serang dengan area parkir mobil dan motor yang lapang, teduh berkanopi, dan mendukung acara besar hingga 1.400 tamu di RCH.',
+          chips: ['Parkir Mobil Luas', 'Kanopi Teduh', 'Akses Jl. Raya Cilegon Km.5'],
+          cam: new THREE.Vector3(9.4, 5.4, 13.4),
+          look: new THREE.Vector3(3.2, 0.8, 4.4),
+          rotY: -0.08
+        }
+      };
+
+      let activeZone = 'aerial';
+      let autoSpin = true;
+      let isNight = false;
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      let targetRotY = ZONES.aerial.rotY;
+      let currentRotY = ZONES.aerial.rotY;
+      let targetCamPos = ZONES.aerial.cam.clone();
+      let targetLookAt = ZONES.aerial.look.clone();
+      let currentLookAt = ZONES.aerial.look.clone();
+
+      function resize() {
+        const w = wrap.clientWidth || 640;
+        const h = wrap.clientHeight || 480;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        targetRotY += dx * 0.0075;
+        targetCamPos.y = Math.max(3.2, Math.min(16.0, targetCamPos.y + dy * 0.04));
+      });
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      const modeBtns = document.querySelectorAll('.cam-mode-btn');
+      const badgeEl = document.getElementById('zone-badge');
+      const titleEl = document.getElementById('zone-title');
+      const descEl = document.getElementById('zone-desc');
+      const chipsEl = document.getElementById('zone-chips');
+
+      function setZone(key) {
+        const z = ZONES[key] || ZONES.aerial;
+        activeZone = key;
+        targetCamPos.copy(z.cam);
+        targetLookAt.copy(z.look);
+        targetRotY = z.rotY;
+        if (badgeEl) badgeEl.textContent = z.badge;
+        if (titleEl) titleEl.textContent = z.title;
+        if (descEl) descEl.textContent = z.desc;
+        if (chipsEl) {
+          chipsEl.innerHTML = z.chips.map((c, idx) =>
+            `<span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold ${idx === 0 ? 'text-gold-200' : 'text-slate-200'}">${c}</span>`
+          ).join('');
+        }
+
+        modeBtns.forEach((b) => {
+          const isAct = b.getAttribute('data-cam-mode') === key;
+          b.classList.toggle('bg-gold-400', isAct);
+          b.classList.toggle('text-navy-950', isAct);
+          b.classList.toggle('bg-white/10', !isAct);
+          b.classList.toggle('text-white', !isAct);
+          const icon = b.querySelector('svg');
+          if (icon) {
+            icon.classList.toggle('text-navy-950', isAct);
+            icon.classList.toggle('text-gold-400', !isAct);
+          }
+        });
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setZone(btn.getAttribute('data-cam-mode')));
+      });
+
+      const nightBtn = document.getElementById('toggle-3d-night');
+      const nightLabel = document.getElementById('night-label');
+      if (nightBtn && nightLabel) {
+        nightBtn.addEventListener('click', () => {
+          isNight = !isNight;
+          nightLabel.textContent = isNight ? 'Mode Siang' : 'Mode Malam';
+          hemiLight.intensity = isNight ? 0.34 : 0.98;
+          sunLight.intensity = isNight ? 0.28 : 1.38;
+          rimLight.intensity = isNight ? 2.1 : 0.78;
+          windowMat.emissive.setHex(isNight ? 0xf2b830 : 0x38bdf8);
+          windowMat.emissiveIntensity = isNight ? 1.35 : 0.35;
+          lampBulbMat.emissiveIntensity = isNight ? 2.6 : 0.4;
+          scene.fog.color.setHex(isNight ? 0x040d1e : 0x00264a);
+          wrap.style.background = isNight
+            ? 'linear-gradient(to bottom, #040d1e, #00152b)'
+            : 'linear-gradient(to bottom, #0a4b8a, #003366, #001a35)';
+        });
+      }
+
+      const spinBtn = document.getElementById('toggle-3d-spin');
+      const spinLabel = document.getElementById('spin-label');
+      if (spinBtn && spinLabel) {
+        spinBtn.addEventListener('click', () => {
+          autoSpin = !autoSpin;
+          spinLabel.textContent = autoSpin ? 'Jeda Rotasi' : 'Putar 3D';
+        });
+      }
+
+      if (campusRafId) cancelAnimationFrame(campusRafId);
+      const clock = new THREE.Clock();
+      function animate() {
+        campusRafId = requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        if (autoSpin && !isDragging && activeZone === 'aerial') {
+          targetRotY += 0.0026;
+        }
+        currentRotY += (targetRotY - currentRotY) * 0.055;
+        campus.rotation.y = currentRotY;
+        particles.rotation.y -= 0.0018;
+
+        beacons.forEach((b, idx) => {
+          const isFocus = activeZone === b.key;
+          const pulse = 1 + Math.sin(t * 3.2 + idx) * (isFocus ? 0.22 : 0.08);
+          b.mesh.scale.set(pulse, pulse, 1);
+          b.mesh.position.y = b.mesh.userData.baseY + Math.sin(t * 2.2 + idx) * 0.14;
+          b.mesh.material.opacity = isFocus ? 1.0 : 0.45;
+        });
+
+        camera.position.lerp(targetCamPos, 0.055);
+        currentLookAt.lerp(targetLookAt, 0.065);
+        camera.lookAt(currentLookAt);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // Render Articles Grid
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      if (!grid) return;
+      grid.innerHTML = ARTICLES.map((art) => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:shadow-lg hover:border-navy-200 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navy-50 text-navy-800 text-xs font-bold">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-600"></i>
+                ${art.day} ${art.month}
+              </span>
+              ${art.comments ? `<span class="inline-flex items-center gap-1 text-xs text-slate-500"><i data-lucide="message-square" class="w-3.5 h-3.5"></i>${art.comments}</span>` : ''}
+            </div>
+            <h3 class="text-base font-bold text-navy-900 leading-snug">
+              ${art.title}
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              ${art.excerpt}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <button type="button" data-article-id="${art.id}" class="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-gold-600 cursor-pointer">
+              <span>Baca ringkasan</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-article-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-article-id')));
+      });
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openProgramModal(key) {
+      const data = PROGRAMS[key];
+      if (!data) return;
+      document.getElementById('program-modal-fee').textContent = data.fee;
+      document.getElementById('program-modal-title').textContent = data.name;
+      document.getElementById('program-modal-desc').textContent = data.desc;
+      document.getElementById('program-modal-points').innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
+      openModal('program-modal');
+    }
+
+    function openArticleModal(id) {
+      const art = ARTICLES.find((a) => a.id === id);
+      if (!art) return;
+      document.getElementById('article-modal-date').textContent = `${art.day} ${art.month} 2026${art.comments ? ' · ' + art.comments : ''}`;
+      document.getElementById('article-modal-title').textContent = art.title;
+      document.getElementById('article-modal-body').innerHTML = art.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      document.getElementById('article-modal-url').href = art.url;
+      openModal('article-modal');
+    }
+
+    // Copy helper with execCommand fallback
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Kode voucher berhasil disalin!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kode voucher berhasil disalin!');
+      } catch (e) {
+        showToast('Silakan salin kode secara manual.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Graceful fallback if external unsera.ac.id image is blocked/offline
+    const IMG_FALLBACKS = {
+      logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMwMDc3YzgiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0iI2ZmZDEwMCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjZGMyNjI2Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0iIzAwOWU0OSIvPjx0ZXh0IHg9IjMyIiB5PSIzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPlU8L3RleHQ+PC9zdmc+',
+      hero: 'assets/images/gemini-hero-fallback.jpg',
+      facility: 'assets/images/gemini-facility-fallback.jpg'
+    };
+    function bindImageFallbacks() {
+      document.querySelectorAll('img[data-fallback]').forEach((img) => {
+        const key = img.getAttribute('data-fallback');
+        const applyFb = () => {
+          if (!img.dataset.fbApplied && IMG_FALLBACKS[key]) {
+            img.dataset.fbApplied = '1';
+            img.src = IMG_FALLBACKS[key];
+          }
+        };
+        img.addEventListener('error', applyFb);
+        if (img.complete && img.naturalWidth === 0) applyFb();
+      });
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      bindImageFallbacks();
+      renderArticles();
+      initVantaHero();
+      initLottieAnimations();
+      initRoughNotation();
+      initButtonPressEffects();
+      initProgramTabs();
+      initNumberCounters();
+      initScrollReveal();
+      initThreeCampus();
+      if (window.lucide) window.lucide.createIcons();
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Open Program Detail Modal buttons
+      document.querySelectorAll('[data-program-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openProgramModal(btn.getAttribute('data-program-modal')));
+      });
+
+      // Close modal buttons & backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+      ['program-modal', 'article-modal'].forEach((id) => {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(id);
+          });
+        }
+      });
+
+      // Escape key closes active modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['program-modal', 'article-modal'].forEach(closeModal);
+        }
+      });
+
+      // FAQ Accordion (Smooth toggle + Toggle All)
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+      const faqToggleAll = document.getElementById('faq-toggle-all');
+      const faqToggleAllLabel = document.getElementById('faq-toggle-all-label');
+
+      function syncToggleAllLabel() {
+        if (!faqToggleAllLabel) return;
+        const allOpen = faqItems.every((it) => it.getAttribute('data-open') === 'true');
+        faqToggleAllLabel.textContent = allOpen ? 'Tutup Semua' : 'Buka Semua';
+      }
+
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          syncToggleAllLabel();
+        });
+      });
+
+      if (faqToggleAll) {
+        faqToggleAll.addEventListener('click', () => {
+          const shouldOpen = !faqItems.every((it) => it.getAttribute('data-open') === 'true');
+          faqItems.forEach((item) => {
+            item.setAttribute('data-open', String(shouldOpen));
+            const btn = item.querySelector('.faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+          });
+          syncToggleAllLabel();
+        });
+      }
+
+      // Clicking "Beasiswa" links opens the Beasiswa FAQ item automatically
+      ['nav-beasiswa-desktop', 'nav-beasiswa-mobile', 'footer-beasiswa-link'].forEach((id) => {
+        const link = document.getElementById(id);
+        if (link) {
+          link.addEventListener('click', () => {
+            const beasiswaFaq = document.getElementById('faq-beasiswa');
+            if (beasiswaFaq) {
+              beasiswaFaq.setAttribute('data-open', 'true');
+              const btn = beasiswaFaq.querySelector('.faq-trigger');
+              if (btn) btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-copy-rek]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rek = btn.getAttribute('data-copy-rek') || '';
+          const bank = btn.getAttribute('data-bank-name') || 'UNSERA';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rek).then(() => {
+              showToast(`No. Rekening ${bank} (${rek}) berhasil disalin!`);
+            }).catch(() => fallbackCopy(rek));
+          } else {
+            fallbackCopy(rek);
+          }
+        });
+      });
+
+
+
+    });
+  </script>
 </body>
 </html>
