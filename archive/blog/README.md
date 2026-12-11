@@ -11,3 +11,5 @@ Snapshot 11 Desember 2026 WIB. Indeks publik [Blog lama](https://daftarunsera.id
 | Voucher Potongan Biaya Kuliah UNSERA Rp2.500.000: Cara Klaim dan Syarat Lengkap | [`/voucher-potongan-biaya-kuliah-unsera-rp2-500-000-cara-klaim-dan-syarat-lengkap/`](https://daftarunsera.id/voucher-potongan-biaya-kuliah-unsera-rp2-500-000-cara-klaim-dan-syarat-lengkap/) |
 
 **Cutover:** pertahankan `/blog/` dan slug lama dengan konten yang direview, atau buat pemetaan satu-ke-satu ke URL pengganti yang relevan. Cek daftar URL tambahan lewat GSC/WordPress sebelum memindahkan domain. Arsip ini belum menjadi halaman blog publik dan bukan backup WordPress lengkap. Angka biaya, jadwal, voucher dan klaim historis jangan dianggap masih berlaku.
+
+**Temuan audit sumber:** artikel “Daftar Jurusan” dan “Cara Daftar Kuliah” memiliki isi teks yang sama setelah normalisasi, meskipun judul dan URL berbeda. Keduanya diarsipkan tanpa perubahan. Tinjau ulang isi dan keputusan URL untuk artikel jurusan sebelum publikasi.
