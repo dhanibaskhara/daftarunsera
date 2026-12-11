@@ -443,3 +443,14 @@ footer { background: var(--deep); color: var(--white); padding-block: 2.1rem; }
   .program-options label:has(input:checked) { border-color: SelectedItem; }
   .program-options label:has(input:focus-visible) { outline-color: Highlight; }
 }
+
+.voucher-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .85rem; padding: 0; margin: 1.2rem 0; list-style: none; counter-reset: voucher-step; }
+.voucher-steps li { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); counter-increment: voucher-step; }
+.voucher-steps li::before { content: counter(voucher-step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .55rem; border-radius: 50%; background: var(--navy); color: white; font-weight: 800; }
+.voucher-steps h3 { font-size: 1.05rem; margin-bottom: .35rem; }
+.voucher-accounts { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.voucher-accounts summary { cursor: pointer; font-weight: 750; }
+.voucher-accounts dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; padding-block: .85rem; }
+.voucher-accounts dt { font-weight: 700; }
+.voucher-accounts dd { overflow-wrap: anywhere; }
+.voucher-action { margin-top: 1rem; }
