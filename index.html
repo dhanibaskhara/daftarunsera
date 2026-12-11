@@ -201,6 +201,14 @@
     }
 
   </style>
+  <script src="assets/js/tracking.js" defer></script>
+  <style>
+    #unsera-analytics-banner[hidden],#unsera-analytics-settings[hidden]{display:none}
+    #unsera-analytics-banner{position:fixed;inset:auto 1rem 1rem;z-index:120;margin:auto;max-width:35rem;background:#fff;color:#00264a;border:1px solid #c4d6e4;border-radius:.85rem;padding:.85rem 1rem;box-shadow:0 8px 24px #00264a30;font-size:.9rem}
+    #unsera-analytics-banner button{border:1px solid #003b6f;border-radius:.5rem;padding:.45rem .7rem;margin:.45rem .4rem 0 0}
+    #unsera-analytics-banner [data-analytics-consent=yes]{background:#003b6f;color:#fff}
+    #unsera-analytics-settings{padding:.5rem;text-decoration:underline}
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-200 selection:text-navy-950">
 
@@ -1385,7 +1393,13 @@
         </div>
       </div>
     </div>
+      <div class="text-center"><button type="button" id="unsera-analytics-settings" hidden>Pengaturan analitik</button></div>
   </footer>
+  <aside id="unsera-analytics-banner" aria-label="Pilihan analitik" hidden>
+    <p>Izinkan analitik untuk membantu UNSERA memahami penggunaan situs? Pendaftaran tetap bisa dilanjutkan tanpa analitik.</p>
+    <button type="button" data-analytics-consent="yes">Izinkan</button>
+    <button type="button" data-analytics-consent="no">Lewati</button>
+  </aside>
 
   <!-- Floating WhatsApp Button -->
   <a
