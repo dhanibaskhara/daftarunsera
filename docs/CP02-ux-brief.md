@@ -21,3 +21,11 @@ Local checkout branch, run python3 -m http.server 8080 (bind 127.0.0.1); view 32
 ## Ilustrasi dan motion (arahan Bang Dhani)
 
 Gunakan [brief motion yang disetujui](https://github.com/dhanibaskhara/daftarunsera/blob/main/docs/design-direction.md#ilustrasi-dan-animasi): Vanta.js sebagai aksen latar desktop dengan fallback statis, Rough Notation untuk satu penekanan manfaat, dan Lottie ringan untuk ilustrasi langkah pendaftaran. Aset utama dan CTA harus siap sebelum animasi; uji mobile, reduced motion, fallback tanpa JS/WebGL dan performa. Ketiga pustaka ini belum dianggap terpasang sampai ada preview dan hasil QA. Tidak ada otorisasi publikasi.
+
+### Mikrointeraksi UI tambahan
+
+- **Button Press:** CTA “Isi Form Minat” memberi respons singkat saat ditekan (sekitar 120 ms, perubahan skala kecil atau warna), tanpa menunda navigasi. Fokus keyboard tetap terlihat; tombol disabled tidak beranimasi.
+- **Tab Indicator:** gunakan indikator yang bergeser halus saat pilihan S1/S2/RPL berubah, tanpa mengubah pilihan radio yang sudah bekerja menjadi navigasi tab baru. Status terpilih tetap tampak tanpa gerakan dan tanpa bergantung pada warna saja.
+- **Number Counter:** putar sekali saat bagian statistik kampus yang bersumber dan terverifikasi masuk layar. Jika belum ada angka yang layak, jangan mengarang angka atau memasang counter dulu. Biaya, nominal voucher, tanggal, dan tenggat tetap statis; pembaca layar memperoleh angka akhir, bukan setiap langkah animasi.
+
+Hormati pengaturan pengurangan gerak dengan tampilan instan tanpa transisi, jangan menambah pustaka khusus untuk mikrointeraksi ini, dan uji tanpa animasi bahwa form/CTA tetap bisa dipakai. Status: masuk spesifikasi build, belum diterapkan di source prototype.
