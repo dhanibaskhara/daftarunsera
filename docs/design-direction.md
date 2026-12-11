@@ -17,3 +17,13 @@ Landing page ini adalah pintu masuk kampanye ads, bukan portal registrasi PMB. T
 ## Tampilan form Jotform
 
 Setelah desain landing page disetujui, siapkan versi review form Klaim Voucher UNSERA (form 262082798783069) dengan logo, palet, Plus Jakarta Sans bila didukung, tombol, jarak, label, dan tampilan HP selaras dengan landing page. Uji label, kontras, fokus keyboard serta tampilan kesalahan tanpa mengirim respons ke form live. Jaga form dan tautan lama tetap berjalan: jangan mengubah field, alur, notifikasi, routing, respons, atau memublikasikan perubahan sebelum draf direview. Usulan form minat singkat untuk ads adalah keputusan terpisah, bukan perubahan otomatis ke form voucher.
+
+## Ilustrasi dan animasi
+
+Pakai ilustrasi sebagai pelengkap, bukan pengganti foto kampus asli. Gunakan palet resmi dan pertahankan satu CTA utama untuk form minat.
+
+- **Vanta.js:** satu background dekoratif halus di area hero desktop. Hero dan CTA tampil dulu dengan background statis; aktifkan Vanta secara tertunda setelah konten utama siap. Di HP, mode pengurangan gerak, hemat data bila terdeteksi, atau tanpa dukungan WebGL, tetap gunakan background statis. Jangan mengganggu kontras, scroll atau klik.
+- **Rough Notation:** satu aksen garis bawah pada frasa manfaat utama. Jalan sekali, tanpa menggeser layout atau menyembunyikan teks. Gunakan penekanan CSS statis sebagai fallback.
+- **Lottie:** satu ilustrasi kecil bertema alur minat/pendaftaran, dimuat saat mendekati viewport dan diputar sekali. Simpan aset lokal yang lisensinya jelas, sediakan fallback statis. Jangan taruh animasi berat di atas lipatan layar atau jadikan animasi sebagai bukti submit.
+
+QA: ukuran HP 320–390 px dan desktop, navigasi keyboard, `prefers-reduced-motion`, gagal WebGL/JS, cek CTA tetap terbaca dan bisa dipakai, serta bandingkan performa dengan versi statis. Jika animasi memperlambat akses ke CTA, fallback statis tetap jadi default. Hanya di branch desain/preview; tidak mengubah situs live, DNS, form, atau analytics.
