@@ -1,6 +1,6 @@
-# CP02 v0.2 — local-only desktop/mobile preview and QA
+# CP02 v0.3 — local-only desktop/mobile preview and QA
 
-Do not deploy, enable Pages, merge, or change DNS. This repository is public source; no public preview server is authorized. The local-only prototype has no form submission endpoint or analytics. All external links are review-only.
+Do not deploy, enable Pages, merge, or change DNS. This repository is public source; no public preview server is authorized. The local-only prototype links to the existing approved shared interest/voucher Jotform; it has no internal form submission endpoint or analytics. All external links are review-only.
 
 ## Checkout candidate
 ```sh
@@ -22,8 +22,8 @@ Use browser DevTools screenshots instead if Playwright is not installed. Screens
 
 ## QA path
 1. Landing -> header/hero/sticky/fees/closing primary CTA -> #minat.
-2. Select each demo program. Press simulated open-form button. Expected status: no lead submitted; no network or storage.
-3. Verify distinct legacy Jotform voucher and official PMB link destinations by inspecting href. Do not send data or messages.
+2. Select each optional program (or skip selection). Click Isi Form Minat in #minat. Expected: review interception shows exact existing Jotform URL, no data submitted and no network or storage.
+3. Verify interest and voucher CTAs both use exactly https://form.jotform.com/262082798783069; official PMB remains https://pmb.unsera.ac.id/. No query parameters/prefill; count neither click as a lead. Do not submit data or send messages.
 4. DevTools Network: only local static asset requests; no GA4, GTM, Meta Pixel, third-party font, or form requests. Test keyboard focus, FAQ and no horizontal overflow. Check sticky mobile CTA does not obscure page content at 320 and 390.
 5. Verify old campaign image crop and exact archived logo/favicon blob hashes. Actual independent campus photographs and usage permissions still pending. 
 6. Record source fees and RPL conflict; do not declare fee approval until confirmed. Check blog URL map against main archive; article content reconciliation and serving old paths remain release gates.

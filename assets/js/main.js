@@ -1,4 +1,4 @@
-// CP02 v0.2: local-only QA. No tracking libraries, network, storage, or PII.
+// CP02 v0.3: local-only QA. Shared legacy Jotform destination; no submissions. No tracking libraries, network, storage, or PII.
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
   if (!link) return;
@@ -6,10 +6,4 @@ document.addEventListener('click', (event) => {
   if (!href || href.startsWith('#')) return;
   event.preventDefault();
   window.alert('Draf QA — tautan eksternal belum aktif. Tujuan: ' + href);
-});
-document.getElementById('demo-next')?.addEventListener('click', () => {
-  const chosen = document.querySelector('input[name="demo-program"]:checked');
-  document.getElementById('demo-status').textContent = chosen
-    ? 'Simulasi berhasil mencapai langkah buka form. Bukan submit lead; tidak ada data yang dikirim.'
-    : 'Pilih jenjang terlebih dahulu untuk melanjutkan simulasi.';
 });
