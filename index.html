@@ -9,6 +9,47 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <style>
+    /* CP02: small, local motion; the form and its destinations stay unchanged. */
+    .btn:focus-visible { outline: 3px solid #236eb9; outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn { transition: transform 120ms ease-out, background 120ms ease-out; }
+      .btn:not(:disabled):active { transform: scale(.97); }
+    }
+    .motion-sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .program-count { display: inline-block; min-width: 1ch; font-variant-numeric: tabular-nums; }
+    .program-options {
+      --selected-program: 0; position: relative; isolation: isolate;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+      padding: 4px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--paper);
+    }
+    .program-options::before {
+      content: ""; position: absolute; z-index: 1; pointer-events: none;
+      inset: auto auto 4px 4px; width: calc((100% - 16px) / 3); height: 3px;
+      border-radius: 4px; background: var(--navy); opacity: 0;
+      transform: translateX(calc(var(--selected-program) * (100% + 4px)));
+    }
+    .program-options:has(input:checked)::before { opacity: 1; }
+    .program-options:has(input[value="s2"]:checked) { --selected-program: 1; }
+    .program-options:has(input[value="rpl"]:checked) { --selected-program: 2; }
+    .interest-card .program-options label {
+      position: relative; justify-content: center; padding: .45rem .15rem; font-weight: 750;
+      border-color: transparent;
+    }
+    .interest-card .program-options label:has(input:checked) { background: #fff8db; border-color: #9a7700; }
+    .program-options label:has(input:focus-visible) { outline: 3px solid #236eb9; outline-offset: -3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .program-options::before { transition: transform 220ms ease-out, opacity 120ms linear; }
+    }
+    @media (forced-colors: active) {
+      .program-options label:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+      .program-options label:has(input:focus-visible) { outline: 2px dashed ButtonText; outline-offset: -4px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
@@ -42,7 +83,7 @@
     <section id="program" class="section">
       <div class="container">
         <p class="eyebrow">Pilihan pendidikan</p><h2>Temukan jalur yang sesuai.</h2>
-        <p class="section-lead">Mulai dari jenjang sarjana, studi lanjutan, hingga informasi rekognisi pembelajaran lampau.</p>
+        <p class="section-lead"><span class="program-count"><span class="motion-sr-only">3</span><span data-path-count aria-hidden="true">3</span></span> pilihan ditampilkan: sarjana, magister, dan rekognisi pembelajaran lampau.</p>
         <div class="program-grid">
           <article class="program-card"><span class="program-code">S1</span><h3>Sarjana</h3><p>Mulai dari lulusan SMA/SMK atau sederajat. Contoh pilihan: Manajemen, Ilmu Komunikasi, Teknik Informatika.</p><a href="https://unsera.ac.id/fakultas-dan-prodi/" data-purpose="program">Lihat fakultas dan prodi <span aria-hidden="true">↗</span></a></article>
           <article class="program-card"><span class="program-code">S2</span><h3>Magister</h3><p>Lanjutkan studi setelah sarjana. Magister Manajemen tercantum dalam katalog PMB resmi.</p><a href="https://unsera.ac.id/fakultas-dan-prodi/" data-purpose="program">Lihat pilihan program <span aria-hidden="true">↗</span></a></article>
@@ -60,7 +101,13 @@
     </div></section>
     <section id="minat" class="section interest-section"><div class="container process-grid">
       <div><p class="eyebrow">Langkah awal kuliah</p><h2>Sampaikan minat kuliahmu.</h2><p class="section-lead">Pilih jenjang yang kamu minati untuk melanjutkan ke formulir minat setelah tersedia. Pengisian minat bukan registrasi PMB, tidak menjamin penerimaan dan tidak otomatis memberikan voucher.</p><p class="note">Draf: tujuan form, kolom data, persetujuan privasi, penerima lead dan proses tindak lanjut masih menunggu keputusan.</p></div>
-      <div class="interest-card"><span class="index">SIMULASI QA · TANPA DATA PRIBADI</span><h3>Pilihan pendidikan</h3><fieldset><legend>Pilih salah satu jenjang</legend><label><input type="radio" name="demo-program" value="s1"> Sarjana (S1)</label><label><input type="radio" name="demo-program" value="s2"> Magister (S2)</label><label><input type="radio" name="demo-program" value="rpl"> RPL</label></fieldset><button type="button" id="demo-next" class="btn btn-primary">Simulasikan buka form minat →</button><p id="demo-status" role="status" aria-live="polite">Belum ada form minat yang disetujui. Tidak ada data dikirim.</p></div>
+      <div class="interest-card"><span class="index">SIMULASI QA · TANPA DATA PRIBADI</span><h3>Pilihan pendidikan</h3><fieldset><legend>Pilih salah satu jalur</legend>
+        <div class="program-options">
+          <label><input class="motion-sr-only" type="radio" name="demo-program" value="s1"><span class="motion-sr-only">Sarjana (</span>S1<span class="motion-sr-only">)</span></label>
+          <label><input class="motion-sr-only" type="radio" name="demo-program" value="s2"><span class="motion-sr-only">Magister (</span>S2<span class="motion-sr-only">)</span></label>
+          <label><input class="motion-sr-only" type="radio" name="demo-program" value="rpl">RPL</label>
+        </div>
+      </fieldset><button type="button" id="demo-next" class="btn btn-primary">Simulasikan buka form minat →</button><p id="demo-status" role="status" aria-live="polite">Belum ada form minat yang disetujui. Tidak ada data dikirim.</p></div>
     </div></section>
     <section id="voucher" class="section voucher-section">
       <div class="container voucher-grid">
@@ -111,5 +158,29 @@
   </main>
   <footer><div class="container footer-grid"><div><a class="brand" href="#beranda"><img class="brand-logo" src="assets/images/logo-unsera.png" alt="Universitas Serang Raya" width="800" height="350"></a><address>Jl. Raya Cilegon Km.5, Drangong,<br>Kota Serang, Banten 42162</address></div><div><h3>Kontak dari inventaris</h3><a href="tel:+622548235007"> (0254) 8235007</a><a href="mailto:info@unsera.ac.id">info@unsera.ac.id</a><a href="https://wa.me/6287788902251" data-purpose="consultation">WhatsApp 087788902251</a></div><div><h3>Informasi</h3><a href="#program">Program pendidikan</a><a href="#voucher">Voucher</a><a href="#alur">PMB resmi</a><a href="#faq">FAQ</a><a href="https://daftarunsera.id/blog/" data-purpose="blog">Blog &amp; artikel</a></div></div><div class="container footer-note">Draf redesign · Belum untuk publikasi · Kontak, kebijakan privasi dan aset menunggu validasi.</div></footer>
   <nav class="mobile-bar" aria-label="Aksi cepat"><a class="btn btn-primary lead-cta" href="#minat" data-placement="mobile-sticky">Isi Form Minat →</a></nav>
+  <script>
+    (() => {
+      const number = document.querySelector('[data-path-count]');
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!number || motion.matches || !('IntersectionObserver' in window)) return;
+      const final = Number(number.textContent);
+      const duration = 520;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (motion.matches) return;
+        let start;
+        const tick = now => {
+          start ??= now;
+          const progress = Math.min(1, (now - start) / duration);
+          number.textContent = motion.matches ? final : Math.floor(final * progress);
+          if (progress < 1 && !motion.matches) requestAnimationFrame(tick);
+          else number.setAttribute('data-counted', '');
+        };
+        requestAnimationFrame(tick);
+      }, {threshold: .8});
+      observer.observe(number);
+    })();
+  </script>
 </body>
 </html>
