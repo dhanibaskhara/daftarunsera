@@ -454,3 +454,15 @@ footer { background: var(--deep); color: var(--white); padding-block: 2.1rem; }
 .voucher-accounts dt { font-weight: 700; }
 .voucher-accounts dd { overflow-wrap: anywhere; }
 .voucher-action { margin-top: 1rem; }
+
+/* Home footer: stack on phones, then two and four columns. */
+#footer .footer-grid .brand { margin-bottom: .7rem; }
+#footer .footer-grid p { color: #dce8f4; font-size: .88rem; }
+#footer .footer-grid address { margin: 0 0 .45rem; }
+#footer .footer-social { display: flex; flex-wrap: wrap; gap: .38rem .75rem; }
+#footer .footer-social a { color: #dce8f4; font-size: .88rem; text-decoration: underline; text-underline-offset: .15em; }
+#footer .footer-accreditation { margin-top: .75rem; }
+#footer .footer-accreditation strong { color: var(--gold); }
+#footer .footer-legal { color: #dce8f4; font-size: .82rem; border-top: 1px solid #ffffff3b; padding-top: .9rem; margin-top: 1.35rem; }
+@media (min-width: 36rem) { #footer .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (min-width: 64rem) { #footer .footer-grid { grid-template-columns: 1.25fr 1.1fr .8fr 1fr; } }
