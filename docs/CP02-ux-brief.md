@@ -1,38 +1,19 @@
-# CP02 — Brief UX mobile-first / draft v0.1
-Status: REVIEW ONLY. No merge, deploy, Pages, DNS or data migration. Owner approved design work 2026-12-11. Chat Project owns UX/HTML; Mrs. Dot owns archive, original favicon and QA.
+# CP02 v0.2 — final direction refinement / QA only
+Supersedes v0.1 funnel, retains branch redesign/cp02-mobile-first. No Work, merge, deployment, DNS, Pages, live form edits or migration of applicant data.
+Read main docs/design-direction.md (blob 34e0068aad789d4a34966973e2845d3f5f8217e8) and archive/blog/articles.json (564fb04a27fa308eae57c1c158ff4d46407fffbb). Main archive untouched.
 
-## Outcome
-One-page static admissions acquisition landing page, not the official PMB portal. Support prospective S1/S2/RPL students and parents with informed next steps, not a forced form funnel.
+## UX
+Ads -> hero concrete benefits -> same Isi Form Minat CTA (header/hero/fees/closing/mobile) -> choice S1/S2/RPL -> lead form -> verified successful submission. Current draft stops at local demo; no approved general interest form destination exists. Legacy Jotform stays solely voucher. Official PMB and voucher remain secondary, separate. Blog footer only. Proposed real form: shortest necessary fields, e.g. name/contact/jenjang, explicit consent and follow-up owner; approval required before activation. Do not send any real data in QA.
+No false success UI: demo says reached open-form step, not lead submitted. Do not record demo as conversion. No form element or network calls.
 
-## Layout
-1. Text brand placeholder and anchor navigation
-2. Hero, two distinct paths, authentic photo slot
-3. Three-step orientation strip
-4. Program education S1/S2/RPL, official catalog and consultation
-5. Voucher information, separate external Jotform CTA, no amount/deadline
-6. Academic/finance/campus information, photo/video/testimonial placeholder
-7. Official PMB process summary and separate portal CTA
-8. Native accessible FAQ
-9. Closing CTA, contact/footer and mobile quick actions
-
-## CTA contract — draft only
-- voucher: https://form.jotform.com/262082798783069 (exact legacy URL; availability/terms/approval pending)
-- official-pmb: https://pmb.unsera.ac.id/ (institutional URL per inventory, proposed as distinct destination, owner review mandatory)
-- consultation: https://wa.me/6287788902251 (existing contact, verify ownership)
-- program: https://unsera.ac.id/fakultas-dan-prodi/
-- information: https://info-pmb.unsera.ac.id/ and https://unsera.ac.id/
-- Internal anchors guide users to explanatory sections before external CTA.
-- No form, no prefilled personal data, no tracking, no submission QA. JS intercepts all non-anchor links in draft; JS disabled permits native href navigation, so offline review must not submit. This is not access control. No deployment authorized.
-
-## Design system (provisional, not official brand)
-Navy #142d4c, deep #10233b, gold #f4c64d, white #ffffff, paper #f5f7fa, ink #172b40. System sans-serif, no remote fonts. 10px buttons, 18px cards, min 48px main CTA, visible keyboard focus, reduced motion, native details. Authentic images only after Mrs. Dot verifies source, permission, suitable size and manifest. No hotlinks or copied archive media in draft.
-
-## Claims gate
-No numeric fees/voucher, countdown, accreditation badges, unverified admissions schedule, testimonial quote, guaranteed outcomes. Program availability, address/contact, process wording, privacy and institutional logo must be approved. Existing inventory is historical not source of truth for active promo. Review old article URL/redirect plan before cutover; single page decision does not authorize deleting legacy content.
-
-## QA handoff (Mrs. Dot)
-- Verify branch HEAD and file diff vs baseline 4b16195421b1f1c27930c7dfcca918f5ecdadd3b; do not overwrite archive.
-- View local preview at 320, 375, 390, 768, 1024, 1440 px; check no overflow, CTA bar/safe area, anchor navigation, focus, contrast, keyboard FAQ, reduced motion.
-- Check external href allowlist and semantics; QA must not submit or send messages. Verify draft intercept and no network requests for trackers.
-- Reconcile original logo, favicon, hero photos, campaign poster, video, and testimonial media with manifest + usage rights; propose copy to serving assets after approval. Do not use video chunks in browser; reconstruct and hash verify offline first.
-- Check noindex, no analytics, no CNAME, no Pages changes. Report screenshots, defects and evidence with branch SHA. No production GO.
+## Source and verification
+Official site branding scrape 11 Dec 2026: https://unsera.ac.id/ primary #FDC800 / secondary #002147, white. Updated 10px CTA, clean modern spacing, Plus Jakarta Sans local variable font from Google Fonts OFL (license included).
+Archive source logo-unsera.png and cropped-LOGO-UNSERA-1-32x32.png copied by identical Git blob SHA from main to serving assets. Campaign archive WhatsApp-Image-2026-07-26-at-10.47.46-PM.jpeg used only as clipped photo-region preview, not as independent verified photograph. Full poster includes stale claims; do NOT use as production hero; crop QA must verify no promo/QR/text outside crop. Replace with approved standalone original. Source URL https://daftarunsera.id/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-26-at-10.47.46-PM.jpeg (archive naming, original URL to reconcile). Official additional photo candidate source page https://unsera.ac.id/2024/08/27/unsera-kampus-modern-dan-elegan-di-kota-serang/ and https://unsera.ac.id/wp-content/uploads/2024/08/WhatsApp-Image-2024-08-27-at-7.04.40-AM-1024x944.webp ; binary download not available in current session. No hotlink. Mrs. Dot: download original, record source, confirm authenticity/rights, optimize WebP and provide approved hero/campus file.
+https://info-pmb.unsera.ac.id/ confirms programs (examples S1 Management/Communication/Informatics, S2 Magister Manajemen); https://pmb.unsera.ac.id/ guide lists S1 non-conversion Rp250k, S2/conversion/RPL Rp500k, photo/files and payment steps. https://info-pmb.unsera.ac.id/program-rpl/ lists free registration (apparently inconsistent template); no definitive RPL tariff. https://info-pmb.unsera.ac.id/biaya-perkuliahan/ lists 2026/2027 tables; no numeric tuition used. Confirm active period and fees before release. Official information contact ends 2252 vs legacy campaign 2251; do not change existing contact automatically. Confirm campaign 2251 authorization. No countdown, numerical voucher, accreditation or testimonial claim.
+## Analytics
+Windsor GA4 account 358653486 returned Measurement ID G-YM0Y7CDX3Z and stream 4742094963. Public legacy raw HTML detected GTM-WQG8R8D4 only; published container match not confirmed. Do not install tag until match in GTM/admin and consent approved. Preview contains NO analytics tag. One path only after release approval.
+Event contract proposal: interest_cta_click (placement enum), interest_form_outbound_click (only real approved form navigation), voucher_outbound_click, official_pmb_outbound_click; generate_lead only on proven accepted submission, deduped with non-PII opaque event ID outside GA payload where needed. No synthetic demo events or outbound-as-lead. Existing Jotform submit signal not verified; if approved form provider supports verified success callback/thank-you signal or secure server-side integration, QA with approved synthetic test only. Do not send names/emails/phone/form fields/query strings/PII to GA. Sanitize attribution with allowlisted campaign IDs/values and consent; do not forward arbitrary URL parameters. Page location stripped of sensitive query and fragments. Verify single page_view and consent; no preview production hits. 
+## SEO
+All five legacy slugs preserved in docs/CP02-legacy-url-map.json, no live redirects and no republishing unchecked historical claims. Flag article 1 body duplicate of article 2 for reconciliation. Blog secondary link exact existing /blog/. At release serve reviewed article HTML at original paths or approved redirects (not homepage blanket). Canonical/sitemap production only.
+## QA
+Local checkout branch, run python3 -m http.server 8080 (bind 127.0.0.1); view 320/375/390/768/1024/1440. Check CTA from hero/header/sticky/closing, select program and demo, no lead success, no outbound requests, no PII, keyboard, contrast, safe areas, logo/fav/font, verify poster crop no claim leak; inspect official fees and source. No public preview deployment. External links intercepted by JS, bypass possible if disabled; do not submit. Report screenshot and SHA. Production gate: approved standalone media, form endpoint/consent/ownership/submit evidence, fees/contacts, GTM stream match, SEO reconciliation, QA and owner GO.

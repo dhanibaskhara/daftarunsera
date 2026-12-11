@@ -1,12 +1,15 @@
-// Draf CP02: navigasi dan FAQ memakai HTML native, tanpa JavaScript wajib.
-// Tidak ada tracking, data collection, cookies, atau pengiriman formulir.
-// QA mode: cegah navigasi keluar agar reviewer tidak tidak sengaja mengirim data.
-// Tautan tetap terlihat pada href untuk audit tujuan; gunakan copy link untuk review manual.
+// CP02 v0.2: local-only QA. No tracking libraries, network, storage, or PII.
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
   if (!link) return;
   const href = link.getAttribute('href');
   if (!href || href.startsWith('#')) return;
   event.preventDefault();
-  window.alert('Draf review — tautan eksternal belum diaktifkan untuk penggunaan publik. Tujuan: ' + href);
+  window.alert('Draf QA — tautan eksternal belum aktif. Tujuan: ' + href);
+});
+document.getElementById('demo-next')?.addEventListener('click', () => {
+  const chosen = document.querySelector('input[name="demo-program"]:checked');
+  document.getElementById('demo-status').textContent = chosen
+    ? 'Simulasi berhasil mencapai langkah buka form. Bukan submit lead; tidak ada data yang dikirim.'
+    : 'Pilih jenjang terlebih dahulu untuk melanjutkan simulasi.';
 });
